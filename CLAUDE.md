@@ -14,8 +14,8 @@ A bilingual (Hebrew/English) training guide for new staff at Malben's three coff
 All content lives in the data section at the top of the page's `<script>`, above the `APP` banner. Every visible text is `{ en: "...", he: "..." }`. `TODO(en, he)` marks text still to be filled in (shown highlighted in yellow).
 
 - `UI`: interface labels.
-- `DRINKS`: drink tutorials. `SHOT` and `STEAM` hold steps shared by several drinks. A drink with `lines: [{ at, en, he }]` shows the cold cup photo with those fill lines drawn on it (`glassHtml`); `at` is 1 (lowest line), 2 (second from the bottom) or 1.5 (in between).
-- `GLASS`: the cold cup photo (inlined JPEG) and where its lines sit in the photo, in pixels.
+- `DRINKS`: drink tutorials. `SHOT` and `STEAM` hold steps shared by several drinks. A drink with `lines: [{ at, en, he }]` shows the cold cup photo with those fill lines drawn on it (`glassHtml`); `at` is the line number counted from the bottom (1–4), or a half like 1.5 for halfway between two lines.
+- `GLASS`: the cold cup photo (inlined JPEG) and where its 4 lines sit in the photo, in pixels. `malbencoldglass.jpg` is the user's photo with the lines numbered 1–4.
 - `HOW_MANY`, `BAKING`: the Baking page's top cards and the bake table (also shown in the Katzenelson 50 and 135 opening routines).
 - `MACHINE`: the coffee machine's button guide, shown as the first entry ("מכונת הקפה") in the Drinks menu. It uses the same `panelHtml` as the ovens; a key can show several icons with `icons: [...]`.
 - `CLEAN_STEPS`, `CLEAN_DONT`: the cleaning cycle drawn step by step on the coffee machine page (`pad()` draws one group's keypad with the buttons to press lit). The closing routine's cleaning note (`pad: true`) shows the spiral + one cup keypad drawing.
