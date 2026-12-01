@@ -1,6 +1,6 @@
 # Malben Trainee
 
-A bilingual (Hebrew/English) training guide for new staff at Malben's three coffee shops in Givatayim. It covers drink tutorials (shared by all branches), a baking page, and per-branch details (hours, opening routine, and so on).
+A bilingual (Hebrew/English) training guide for new staff at Malben's three coffee shops in Givatayim. It covers drink tutorials (shared by all branches), food (toasts, sandwiches, pastry kitchen recipes, shelf life), a baking page, and per-branch details (hours, opening routine, and so on).
 
 - **Source:** `malben-trainee.html`, a single self-contained page (HTML + CSS + JS). Edit only this file.
 - **Public site:** https://dianabrightside.github.io/malben-trainee/ served by GitHub Pages from `docs/` on `main` of the public repo `DianaBrightside/malben-trainee`. Anyone with the link can open it, so nothing private goes in the page or the repo.
@@ -16,6 +16,7 @@ All content lives in the data section at the top of the page's `<script>`, above
 - `UI`: interface labels.
 - `DRINKS`: drink tutorials. `SHOT` and `STEAM` hold steps shared by several drinks. A drink with `lines: [{ at, en, he }]` shows the cold cup photo with those fill lines drawn on it (`glassHtml`); `at` is the line number counted from the bottom (1–4), or a half like 1.5 for halfway between two lines.
 - `GLASS`: the cold cup photo (inlined JPEG) and where its 4 lines sit in the photo, in pixels. `malbencoldglass.jpg` is the user's photo with the lines numbered 1–4.
+- `TOASTS`, `SANDWICHES`, `SAUCES`, `SALADS`, `SHELF`, `PASTRY`: the Food tab (`renderFood`), from Malben's food spreadsheet. Builds list layers in the spreadsheet's order. `PASTRY` recipes have `cols` (batch sizes), `rows` (`[ingredient, amount per col...]`, or `{ section }`), `steps`, `bake`, `notes`; amounts are grams unless written otherwise, a plain string for a number or `F(en, he)` when it has words. `F(en, he)` is the short form of `{ en, he }` used there.
 - `HOW_MANY`, `BAKING`: the Baking page's top cards and the bake table (also shown in the Katzenelson 50 and 135 opening routines).
 - `MACHINE`: the coffee machine's button guide, shown as the first entry ("מכונת הקפה") in the Drinks menu. It uses the same `panelHtml` as the ovens; a key can show several icons with `icons: [...]`.
 - `CLEAN_STEPS`, `CLEAN_DONT`: the cleaning cycle drawn step by step on the coffee machine page (`pad()` draws one group's keypad with the buttons to press lit). The closing routine's cleaning note (`pad: true`) shows the spiral + one cup keypad drawing.

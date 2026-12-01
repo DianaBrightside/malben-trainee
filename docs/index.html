@@ -187,6 +187,12 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; background: var(-
 .bake td { padding: 8px 0; padding-inline-end: 12px; border-bottom: 1px solid var(--line); }
 .bake td.num { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
 .specs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
+.build { background: var(--bg); border-radius: var(--r); padding: 14px 16px; }
+.build h4 { margin: 0 0 8px; font-size: 16px; color: var(--brand); }
+.layers { margin: 0; padding-inline-start: 1.3em; display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.sheet h5 { margin: 12px 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.recipe tr.sec th { padding-top: 14px; color: var(--accent); }
 .pastry-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .pastry-head h3 { margin: 0; }
 .pill { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 1px 12px; font-size: 14px; font-weight: 700; white-space: nowrap; }
@@ -316,6 +322,20 @@ const UI = {
   dontPress: { en: "Don't press", he: "לא ללחוץ" },
   fifo: { en: "FIFO: first in, first out. Older items are sold first.", he: "FIFO: מה שנכנס ראשון, יוצא ראשון. את הישנים מוכרים קודם." },
   clearTicks: { en: "Clear ticks", he: "ניקוי סימונים" },
+  food: { en: "Food", he: "אוכל" },
+  toasts: { en: "Toasts and panini", he: "טוסטים ופניני" },
+  sandwiches: { en: "Sandwiches", he: "כריכים" },
+  layersNote: { en: "Layers in order, starting with the bread.", he: "השכבות לפי הסדר, מתחילים מהלחם." },
+  saucesSalads: { en: "Sauces and salads", he: "רטבים וסלטים" },
+  sauces: { en: "Sauces", he: "רטבים" },
+  salads: { en: "Salads", he: "סלטים" },
+  recipesLater: { en: "Recipes to be added", he: "המתכונים יתווספו בהמשך" },
+  shelfLife: { en: "Shelf life", he: "תוקף" },
+  product: { en: "Item", he: "מוצר" },
+  keeps: { en: "Keeps", he: "מחזיק" },
+  pastryKitchen: { en: "Pastry kitchen", he: "קונדיטוריה" },
+  gramsNote: { en: "Amounts are in grams unless written otherwise. Each column is a different batch size.", he: "הכמויות בגרם, אלא אם כתוב אחרת. כל עמודה היא גודל מנה אחר." },
+  method: { en: "Method", he: "אופן הכנה" },
   older: { en: "older", he: "ישן" },
   newer: { en: "newer", he: "חדש" },
   branchNote: { en: "Drink recipes are the same in every branch. This page covers what changes from branch to branch.",
@@ -924,6 +944,295 @@ const BRANCHES = [
     ] }
 ];
 
+// Food, from Malben's food spreadsheet. Builds list the layers in the order the spreadsheet gives them.
+const F = (en, he) => ({ en, he });
+const BREAD = F("Bread", "לחם"), SPELT = F("Spelt bread", "לחם כוסמין"), BUTTER = F("Butter", "חמאה"),
+  GOUDA = F("Cow's gouda", "גאודה בקר"), PICKLE = F("Pickled cucumber", "מלפפון חמוץ"), CHERRY = F("Cherry tomatoes", "סוכריות שרי"),
+  GARLIC_AIOLI = F("Garlic aioli", "איולי שום"), CARAMEL_ONION = F("Caramelised onion", "בצל מקורמל"), SCALLION = F("Green onion", "בצל ירוק"),
+  TUNA = F("Tuna salad", "סלט טונה"), EGG_SALAD = F("Egg salad", "סלט ביצים"), TOMATO = F("Tomato", "עגבניה"),
+  CUCUMBER = F("Cucumber", "מלפפון"), LETTUCE = F("Lettuce", "חסה"), ARUGULA = F("Arugula", "אורוגולה"), MOZZ = F("Mozzarella", "מוצרלה");
+
+const TOASTS = [
+  { name: F("Mozzarella panini", "פניני מוצרלה"), layers: [BREAD, F("Pesto", "פסטו"), CHERRY, MOZZ, CARAMEL_ONION, F("Balsamic reduction", "בלסמי מצומצם")] },
+  { name: F("Don Patrion panini", "פניני דון פטריון"), layers: [BREAD, GARLIC_AIOLI, F("Roasted mushrooms", "פטריות צלויות"), CHERRY, SCALLION, GOUDA, F("Sheep's feta", "פטה כבשים")] },
+  { name: F("Roni Pepperoni panini", "פניני רוני פפרוני"), layers: [BREAD, F("Chipotle aioli", "איולי ציפוטלה"), F("Pepperoni", "פפרוני"), PICKLE, CARAMEL_ONION, GOUDA] },
+  { name: F("Artichoke panini", "פניני ארטישוק"), layers: [BREAD, F("Truffle aioli", "איולי כמהין"), F("Artichoke", "ארטישוק"), CHERRY, F("Spinach", "תרד")] },
+  { name: F("Tuna melt panini", "פניני טונה מלט"), layers: [BREAD, BUTTER, TUNA, PICKLE, SCALLION, GOUDA] },
+  { name: F("Scrambled eggs panini", "פניני קשקושי ביצים"), layers: [BREAD, GARLIC_AIOLI, F("Scrambled eggs", "מקושקשת"), PICKLE, F("Chives", "עירית"), GOUDA] },
+  { name: F("Kids' toast", "טוסט ילדים"), layers: [BREAD, BUTTER, MOZZ, GOUDA] },
+  { name: F("Camembert panini", "פניני קממבר"), layers: [BREAD, F("Peach jam", "ריבת אפרסק"), F("Cream cheese", "גבינת שמנת"), F("Camembert", "קממבר"), F("Pecans", "פקאן"), ARUGULA] }
+];
+const SANDWICHES = [
+  { name: F("Tuna sandwich", "כריך טונה"), layers: [SPELT, TUNA, TOMATO, CUCUMBER, LETTUCE] },
+  { name: F("Egg salad sandwich", "כריך סלט ביצים"), layers: [SPELT, EGG_SALAD, TOMATO, PICKLE, LETTUCE] },
+  { name: F("Gouda sandwich", "כריך גאודה"), layers: [SPELT, BUTTER, F("Goat's gouda", "גאודה עיזים"), CUCUMBER, TOMATO, ARUGULA] }
+];
+const SAUCES = [F("Pesto", "פסטו"), GARLIC_AIOLI, F("Truffle aioli", "איולי כמהין"), F("Chipotle aioli", "איולי ציפוטלה")];
+const SALADS = [TUNA, EGG_SALAD];
+
+const SHELF = [
+  [F("Malbenim", "מלבנים"), F("A month in the fridge", "חודש במקרר")],
+  [F("Tiramisu", "טירמיסו"), F("2 weeks in the freezer, 4 days in the fridge", "שבועיים במקפיא, 4 ימים במקרר")],
+  [F("Savoury cheese filling", "מלית גבינה מלוחה"), F("A week in the fridge", "שבוע במקרר")],
+  [F("Banana bread", "בננה ברד"), F("A week in the fridge", "שבוע במקרר")],
+  [F("Chocolate muffin", "מאפין שוקולד"), F("A week in the fridge", "שבוע במקרר")],
+  [F("Carrot cake", "עוגת גזר"), F("A week in the fridge", "שבוע במקרר")],
+  [F("Financier", "פיננסייר"), F("5 days in the fridge", "5 ימים במקרר")],
+  [F("Brownies", "בראוניז"), F("10 days", "10 ימים")],
+  [F("Cookie dough", "בצק עוגיות"), F("5 days in the fridge, 3 months in the freezer", "5 ימים במקרר, 3 חודשים במקפיא")],
+  [F("Granola", "גרנולה"), F("A month and a half in a box, out of the fridge", "חודש וחצי בקופסא בחוץ")],
+  [F("Almond cream", "קרם שקדים"), F("2 weeks in the fridge, 3 months in the freezer", "שבועיים במקרר, 3 חודשים במקפיא")],
+  [F("Protein muffin", "מאפין חלבון"), F("5 days in the fridge", "5 ימים במקרר")],
+  [F("Poppy seed muffin", "מאפין פרג"), F("A week in the fridge", "שבוע במקרר")],
+  [F("Leek cream", "קרם כרישה"), F("Up to 4 days in the fridge", "עד 4 ימים במקרר")],
+  [F("Baked cheesecake", "עוגת גבינה אפויה"), F("5 days in the fridge, 2 months in the freezer", "5 ימים במקרר, חודשיים במקפיא")],
+  [F("Cream cheese frosting", "קרים צ'יז"), F("2 weeks in the fridge", "שבועיים במקרר")],
+  [F("Brioche", "בריוש"), F("3 months in the freezer", "3 חודשים במקפיא")]
+];
+
+// Pastry kitchen recipes. cols: the batch sizes; each row is [ingredient, amount per col...]. Amounts are grams unless written otherwise.
+// { section } rows start a part of the recipe. An amount is a plain string, or F(en, he) when it has words.
+const U = (n) => F(`${n}`, `${n} יח'`);  // a count of units (eggs)
+const PASTRY = [
+  { name: F("Malbenim", "מלבנים"),
+    cols: [F("For 3 trays", "ל-3 פלטות")],
+    rows: [[F("Ground tea biscuits", "פתי בר טחון"), "7000"], [F("Nutella", "נוטלה"), "3600"], [F("Sweet cream", "שמנת מתוקה"), "3900"], [F("Salt", "מלח"), "25"]],
+    steps: [F("Put the Nutella, cream and tea biscuits in the mixer and mix with the paddle into an even mass. Finish by kneading by hand into an even mass and divide between 3 low trays, 4500 g each.",
+              "מניחים במיקסר נוטלה, שמנת ופתיבר ומערבבים עם וו גיטרה למסה אחידה, מסיימים עם לישה ידנית למסה אחידה ומחלקים ל-3 פלטות נמוכות כל אחת 4500 גרם.")],
+    notes: [F("<b>Cutting:</b> 7 by 16. Mark the half (26.5 cm) across, divide each half into 4 with the harmonica cutter, then each of those into 2 (each half tray gives 8). Turn the tray, side towards you. Mark a first rectangle of 4.5 cm and divide the rest into 6 with the harmonica (gives 7 pieces).",
+              "<b>חיתוך:</b> 7 על 16. לסמן חצי (26.5 ס\"מ) לרוחב, כל חצי לחלק ל-4 בעזרת הרמוניקה. כל 4 לחלק שוב ל-2 (כל חצי פלטה יוצא 8). לסובב את הפלטה, הצד אליך. לסמן מלבן ראשון 4.5 ס\"מ, ולחלק את השאר עם הרמוניקה ל-6 (יוצא 7 קוביות)."),
+            F("<b>Packing:</b> each tray = a 4-litre box with 4 layers + a layer.", "<b>אריזה:</b> כל מגש = קופסא של 4 ליטר עם 4 קומות + קומה.")] },
+
+  { name: F("Tiramisu", "טירמיסו"),
+    cols: [F("Tray only (5 × 4-litre boxes)", "רק פלטה (5 קופסאות 4 ליטר)"), F("One tray + crystal cups", "פלטה אחת + קריסטליות"), F("×1.5 + about 20 crystal cups ×1.5", "X1.5 + כ-20 קריסטליות X1.5"), F("7 crystal cups", "7 קריסטליות")],
+    rows: [[F("Egg yolk", "חלמון"), "540", "720", "1080", "180"],
+      [F("Sugar + a pinch of salt", "סוכר + קורט מלח"), "360", "480", "720", "120"],
+      [F("Mascarpone", "מסקרפונה"), "2250", F("3 kg", "3 ק\"ג"), F("4.5 kg (3 tubs)", "4.5 ק\"ג (3 קופסאות)"), "750"],
+      [F("Sweet cream", "שמנת מתוקה"), "2250", F("3 kg", "3 ק\"ג"), F("4.5 kg", "4.5 ק\"ג"), "750"],
+      [F("Espresso + amaretto for dipping", "אספרסו + אמרטו לטבילה"), "", F("1 litre espresso, 1 litre water, 100 g amaretto", "ליטר אספרסו, ליטר מים, 100 ג' אמרטו"), "", ""],
+      [F("Ladyfingers", "בישקוטי"), F("6 packs per layer", "6 חבילות לקומה"), F("6 packs per layer", "6 חבילות לקומה"), "", ""],
+      [F("Total mass", "מסה"), "", "7200", "10800", ""]],
+    steps: [F("Whip the yolks and sugar with a pinch of salt until a light, almost white foam.", "מקציפים חלמון וסוכר עם קורט מלח עד קצף בהיר כמעט לבן."),
+      F("Move to a clean bowl. Loosen the mascarpone with the paddle into a smooth cream and move it to another bowl.", "מעבירים לקערה נקייה, פותחים מסקרפונה עם וו גיטרה לקרם חלק ומעבירים לקערה אחרת."),
+      F("Whip the sweet cream to a yoghurt texture, add everything back and mix on speed 2 then 3, fairly briefly, until the cream is even.", "מקציפים שמנת מתוקה למרקם יוגורט, מוסיפים חזרה את הכל ומערבבים על מהירות 2 ואז 3, ערבוב יחסית קצר עד שהקרם אחיד.")],
+    notes: [F("<b>Assembly:</b> on a tray with baking paper, acetate on the sides and a rectangular ring around. 2.5 kg cream at the bottom, a layer of ladyfingers, 2.5 kg cream, a layer of ladyfingers.", "<b>סידור:</b> על מגש עם נייר אפייה, שקף בצדדים ורינג מלבן מסביב. 2.5 ק\"ג קרם למטה, שכבת בישקוטי, 2.5 ק\"ג קרם, שכבת בישקוטי."),
+      F("<b>Cutting:</b> 5 by 7. On the side of the 7, each piece comes out 9 cm.", "<b>חיתוך:</b> 5 על 7. בצד של ה-7 זה יוצא 9 ס\"מ כל חתיכה.")] },
+
+  { name: F("Savoury cheese filling", "מלית גבינה מלוחה"),
+    cols: [F("4-litre box", "קופסא 4 ליטר")],
+    rows: [[F("Cream cheese", "גבינת שמנת"), F("2 kg", "2 ק\"ג")], [F("Feta cubes", "קוביות פטה"), F("5 cubes", "5 קוביות")], [F("Black pepper, nutmeg", "פלפל שחור, מוסקט"), F("To taste", "לפי הטעם")]],
+    steps: [F("Everything with the paddle.", "הכל בוו גיטרה.")],
+    notes: [F("<b>Cutting the dough:</b> 9 cm by 9 cm. 24 squares from one dough.", "<b>חיתוך בצק:</b> 9 ס\"מ על 9 ס\"מ. 24 ריבועים מבצק אחד."),
+      F("<b>Estimated weekly use:</b> 80 (Sun–Thu) + 48 on Fri–Sat = 128 = 5.3 trays of squares (of 24) a week.", "<b>צריכה שבועית מוערכת:</b> 80 יח' (א-ה) + 48 בשישי שבת = 128 = 5.3 מגשי ריבועים (של 24) לשבוע.")] },
+
+  { name: F("Banana bread", "בננה ברד"),
+    cols: [F("12 silicone moulds (¾ recipe)", "ל-12 סיליקונים (¾ מתכון)"), F("17 silicone moulds", "ל-17 סיליקונים"), F("×1.5", "X1.5")],
+    rows: [[F("Soft, ripe peeled banana", "בננה מקולפת רכה ובשלה"), "1730", "2500", "3750"],
+      [F("Demerara sugar", "סוכר דמררה"), "1125", "1500", "2250"], [F("Canola oil", "שמן קנולה"), "1125", "1500", "2250"],
+      [F("Flour", "קמח"), "1800", "2400", "3600"], [F("Baking powder", "אבקת אפייה"), "50", "70", "105"], [F("Baking soda", "סודה לשתיה"), "15", "20", "30"],
+      [F("Cinnamon", "קינמון"), "25", "30", "45"], [F("Salt", "מלח"), "25", "30", "45"], [F("Dark chocolate", "שוקולד מריר"), "1125", "1500", "2250"],
+      [F("Topping: chopped pecans + demerara sugar", "ציפוי: פקאן קצוץ + סוכר דמררה"), "", "", ""]],
+    steps: [F("Paddle the bananas until there are almost no lumps.", "וו גיטרה בננות עד שאין כמעט גושים."), F("Add the sugar and oil.", "להוסיף סוכר ושמן."),
+      F("Dry ingredients and chocolate chips.", "יבשים ושוקולד צ'יפס."), F("Greased silicone moulds, and sprinkle chopped pecans + demerara sugar on top.", "סיליקונים משומנים ולפזר מעל פקאן קצוץ + סוכר דמררה.")],
+    notes: [F("65% of the bananas' weight is the banana without the peel. For a recipe with 2500 g banana you need about 3.8 kg (2500 ÷ 0.65) of bananas.", "65 אחוז מהמשקל של הבננות זה הבננה בלי הקליפה. בשביל מתכון עם 2500 גרם בננה צריך כ-3.8 ק\"ג (2500 לחלק ל-0.65) בננות.")],
+    bake: F("165°C, 16 minutes", "165 מעלות, 16 דקות") },
+
+  { name: F("Carrot cake", "עוגת גזר"),
+    cols: [F("8 cakes + 4 silicone moulds / 14 silicone moulds / 12 cakes", "ל-8 עוגות + 4 סיליקונים / ל-14 סיליקונים / 12 עוגות"), F("21 silicone moulds (×1.5)", "21 סיליקונים (X1.5)"), F("×2", "X2")],
+    rows: [[F("Oil", "שמן"), "1125", "1685", "2250"], [F("Sugar", "סוכר"), "1875", "2812", "3730"], [F("Eggs", "ביצים"), U(15), U(22.5), U(30)],
+      [F("Flour", "קמח"), "1125", "1687", "2250"], [F("Baking powder", "אבקת אפייה"), "22", "33", "44"], [F("Baking soda", "סודה לשתייה"), "32", "48", "64"],
+      [F("Cinnamon", "קינמון"), "20", "30", "40"], [F("Ginger", "ג'ינג'ר"), "20", "30", "40"], [F("Nutmeg", "מוסקט"), "10", "15", "20"],
+      [F("Grated carrot", "גזר מגורד"), "1875", "2812", "3750"], [F("Raisins", "צימוקים"), "300", "450", "600"], [F("Chopped walnuts", "אגוז מלך קצוץ"), "300", "450", "600"]],
+    steps: [F("Whisk the eggs and sugar, add the oil gradually, add the dry ingredients and finally the carrot, raisins and walnuts.", "טורפים עם מטרפה ביצים וסוכר, מוסיפים שמן בהדרגה, מוסיפים יבשים ובסוף את הגזר, הצימוקים והאגוזים.")],
+    bake: F("160°C. English cake tin: 600 g, about 35 minutes. Muffin: about 15 minutes.", "160 מעלות. תבנית אינגליש: 600 גרם, כ-35 דקות. מאפין: כ-15 דקות.") },
+
+  { name: F("Financier", "פיננסייר"),
+    cols: [F("For 4 × 4-litre boxes", "ל-4 קופסאות של 4 ליטר")],
+    rows: [[F("Pasteurised egg white", "חלבון מפוסטר"), F("4 cartons", "4 קרטונים")], [F("Icing sugar", "אבקת סוכר"), "4440"], [F("Almond flour", "אבקת שקדים"), F("4 kg", "4 ק\"ג")],
+      [F("Melted butter", "חמאה מומסת"), "2780"], [F("Honey", "דבש"), "155"], [F("Rum", "רום"), "200"], [F("Vanilla", "וניל"), "100"], [F("Baking powder", "אבקת אפייה"), "67"], [F("Total mass", "מסה"), "15745"]],
+    steps: [F("Melt the butter in a pot. Mix the egg white and icing sugar just a little, with the whisk on speed 1.", "ממיסים חמאה בסיר. מערבבים ממש מעט עם בלון הקצפה על מהירות 1 חלבון ואבקת סוכר."),
+      F("Add the almond flour with the baking powder. Add the melted butter in a thin stream. Finally the honey, vanilla and rum. Into the fridge for 24 hours.", "מוסיפים אבקת שקדים עם אבקת אפייה. מוסיפים חמאה מומסת בזרם דק. בסוף דבש, וניל ורום. מכניסים לקירור 24 שעות.")],
+    notes: [F("Don't whip at all! Mix as little as possible on speed 1 or 2. Speed 3 for half a second is OK, for a slightly stronger mix.", "לא להקציף בכלל! לערבב מעט כמה שאפשר על מהירות 1 או 2. אפשר 3 לחצי שנייה, לתת טיפונת ערבוב חזק יותר."),
+      F("In the silicone mould: about 1 cm of mass, 3–4 pieces of berries, then more mass to only about ¾ of the cavity's height. If the mass is very runny, better to fill a little under ¾.", "למלא בסיליקון כ-ס\"מ מסה, פירות יער 3-4 חתיכות, ולמלא עוד מסה רק כ-¾ מגובה השקע. אם המסה יוצאת מאוד נוזלית, עדיף למלא קצת פחות מ-¾ גובה."),
+      F("2 boxes = about 7 silicone moulds.", "2 קופסאות = כ-7 סיליקונים.")],
+    bake: F("160°C, 35 minutes", "160 מעלות, 35 דקות") },
+
+  { name: F("Chocolate muffin", "מאפין שוקולד"),
+    cols: [F("½ recipe", "חצי מתכון"), F("10 silicone moulds", "10 סיליקונים")],
+    rows: [[F("Eggs", "ביצים"), F("4 (255 g)", "4 (255 ג')"), "510"], [F("Canola oil", "שמן קנולה"), "240", "480"], [F("Espresso", "אספרסו"), "150", "300"],
+      [F("Boiling water", "מים רותחים"), "400", "800"], [F("Milk", "חלב"), "300", "600"], [F("Sweet cream", "שמנת מתוקה"), "90", "180"], [F("Sugar", "סוכר"), "825", "1650"],
+      [F("Salt", "מלח"), "7", "14"], [F("Baking powder", "אבקת אפייה"), "6", "12"], [F("Baking soda", "סודה לשתיה"), "22", "44"], [F("Cocoa", "קקאו"), "150", "300"], [F("Flour", "קמח"), "435", "870"]],
+    steps: [F("Mix everything together into an even mass and pipe into the silicone moulds.", "מערבבים הכל ביחד למסה אחידה, מזלפים לסיליקון.")],
+    notes: [F("<b>Topping:</b> dark chocolate ganache, 1 to 1 sweet cream and chocolate, + sprinkles.", "<b>ציפוי:</b> גנאש שוקולד מריר, 1 ל-1 שמנת מתוקה ושוקולד, + פיזור סוכריות.")],
+    bake: F("165°C, 15 minutes", "165 מעלות, 15 דקות") },
+
+  { name: F("Brownies", "בראוניז"),
+    cols: [F("2 large trays", "2 פלטות גדולות"), F("×1.5", "X1.5")],
+    rows: [[F("Butter", "חמאה"), "1800", "2700"], [F("Dark chocolate", "שוקולד מריר"), "1450", "2175"], [F("Sugar", "סוכר"), "2500", "3750"], [F("Eggs", "ביצים"), "1450", "2175"],
+      [F("Flour", "קמח"), "650", "975"], [F("Cocoa", "קקאו"), "400", "600"], [F("Baking powder", "אבקת אפייה"), "35", "53"], [F("Salt", "מלח"), "30", "45"],
+      [F("Coarsely chopped hazelnuts on top", "לוז קצוץ גס למעלה"), F("2 large handfuls", "2 חופנים גדולים"), ""]],
+    steps: [F("Melt the butter to just before boiling and pour over the chocolate. Mix into an even mass.", "ממיסים חמאה לסף רתיחה ויוצקים על השוקולד. מערבבים למסה אחידה."),
+      F("Gently whip the sugar and eggs, add the chocolate mass until combined.", "הקצפה עדינה סוכר וביצים, להוסיף את מסת השוקולד עד איחוד."), F("Add the dry ingredients.", "מוסיפים יבשים."),
+      F("Divide between two large tins (4 kg each) and sprinkle lots of chopped hazelnuts on top.", "מחלקים בין שתי תבניות גדולות (4 ק\"ג כל אחת) ומפזרים מעל הרבה לוז קצוץ.")],
+    notes: [F("<b>Cutting:</b> take the brownies out of the tin. Cut in half across. Trim the edges. With the cut side of the middle facing you, cut into 5 with the harmonica, and from right to left into 4.", "<b>חיתוך:</b> מחלצים את הבראוניז. חותכים לחצי לרוחב. מורידים שוליים. כשהצד החתוך של האמצע כלפיך חותכים עם ההרמוניקה ל-5, ומימין לשמאל ל-4.")],
+    bake: F("160°C, 28 minutes. A little jiggly in the middle.", "160 מעלות, 28 דקות. ג'יגלי קצת במרכז.") },
+
+  { name: F("Cookies Senior", "קוקיס סניור"),
+    cols: [F("2 trays and a bit", "2 מגשים וקצת"), F("×1.5", "X1.5")],
+    rows: [[F("Butter", "חמאה"), "1580", "2370"], [F("White sugar", "סוכר לבן"), "1125", "1687"], [F("Demerara sugar", "סוכר דמררה"), "1125", "1687"],
+      [F("Dark / milk chocolate", "שוקולד מריר/חלב"), "1660", "2490"], [F("Flour", "קמח"), "3300", "4950"], [F("Baking powder", "אבקת אפייה"), "50", "75"], [F("Salt", "מלח"), "50", "75"], [F("Eggs", "ביצים"), U(17), U(26)]],
+    steps: [F("Paddle the butter, sugars and dry ingredients until crumbly.", "וו גיטרה חמאה, סוכרים, יבשים לערבב עד מרקם פירורי."),
+      F("Add the eggs and finally the chocolate, until you get a firm dough. Divide into 80 g pieces.", "מוסיפים ביצים ובסוף את השוקולד עד קבלת בצק יציב. מחלקים ל-80 גרם.")],
+    bake: F("165°C, 13 minutes + Atlantic sea salt", "165 מעלות, 13 דקות + מלח ים אטלנטי") },
+
+  { name: F("Granola", "גרנולה"),
+    cols: [F("3 large trays", "3 מגשים גדולים"), F("5–6 trays", "5/6 מגשים")],
+    rows: [[F("Thick rolled oats", "קוואקר עבה"), "2000", "4000"], [F("Pumpkin seeds", "גרעיני דלעת"), "160", "320"], [F("Flaxseed", "פשתן"), "60", "120"],
+      [F("Chopped walnuts", "אגוז מלך קצוץ"), "220", "440"], [F("Slivered almonds", "שקדים גפרור"), "400", "800"], [F("Coarsely chopped hazelnuts", "לוז קצוץ גס"), F("About 200", "כ-200"), "400"],
+      [F("Chopped pecans", "פקאן קצוץ"), "220", "440"], [F("Coconut oil", "שמן קוקוס"), "240", "480"], [F("Silan (date syrup)", "סילאן"), "300", "600"],
+      [F("Demerara sugar", "סוכר דמררה"), "260", "520"], [F("Maple", "מייפל"), "300", "600"], [F("Cinnamon", "קינמון"), "50", "100"],
+      [F("Cranberries", "חמוציות"), F("400, at the end before packing", "400 לפני אריזה בסוף"), "800"]],
+    steps: [F("Bring the sugar, honey (or silan and maple), coconut oil and cinnamon to just before boiling, pour it all over the dry mix and mix well.", "מביאים לסף רתיחה סוכר, דבש (/סילאן ומייפל), שמן קוקוס וקינמון, יוצקים הכל על תערובת היבשים ומערבבים היטב."),
+      F("Spread over 3 brownie trays.", "מסדרים על 3 מגשי בראוניז.")],
+    notes: [F("For the non-vegan version, 600 honey instead of the silan and maple.", "או 600 דבש ל-לא טבעוני במקום סילאן ומייפל."),
+      F("Before packing into boxes, add 400 g cranberries.", "לפני אריזה בקופסאות להוסיף 400 גרם חמוציות.")],
+    bake: F("150°C, 30 minutes. Stir about twice at the end, after taking it out of the oven.", "150 מעלות, 30 דקות. לערבב בסוף כפעמיים אחרי הוצאה מהתנור.") },
+
+  { name: F("Almond cream", "קרם שקדים"),
+    cols: [F("Amount", "כמות")],
+    rows: [[F("Butter", "חמאה"), "2000"], [F("Almond flour", "אבקת שקדים"), "2000"], [F("Icing sugar", "אבקת סוכר"), "1500"], [F("Cornflour", "קורנפלור"), "50"], [F("Eggs", "ביצים"), U(12)], [F("Rum", "רום"), "200"]],
+    steps: [F("Cream the butter and icing sugar.", "מקרימים חמאה ואבקת סוכר."), F("Add the almonds and cornflour, mix into a smooth mass.", "מוסיפים שקדים וקורנפלור, ערבוב למסה חלקה."),
+      F("Add the eggs and rum until absorbed. Make sure there are no lumps of butter.", "מוסיפים ביצים ורום עד להטמעה. לשים לב שאין גושי חמאה.")],
+    notes: [F("<b>Almond croissant:</b> take a bag out to the fridge the day before. You can fit 20 on a tray.", "<b>קרואסון שקדים:</b> להוציא למקרר שקית יום לפני, אפשר לסדר 20 במגש."),
+      F("<b>Proofing:</b> 22°C, humidity 5, about 4 hours, until very jiggly.", "<b>התפחה:</b> 22 מעלות, 5 לחות, כ-4 שעות עד שג'יגלי מאוד.")],
+    bake: F("170°C, about 25 minutes", "170 מעלות, כ-25 דקות") },
+
+  { name: F("Protein muffin", "מאפין חלבון"),
+    cols: [F("¾ of a 4-litre box", "¾ קופסא של 4 ליטר"), F("×2 recipe", "X2 מתכון"), F("About 3 boxes (¾ + ×2)", "כ-3 קופסאות (¾ + X2)")],
+    rows: [[F("Bananas", "בננות"), "660", "1320", "1980"], [F("Eggs", "ביצים"), U(6), U(12), U(18)], [F("Greek yoghurt", "יוגורט יווני"), "510", "1020", "1530"],
+      [F("Oil", "שמן"), "212", "424", "636"], [F("Maple", "מייפל"), "210", "420", "630"], [F("Almond milk", "חלב שקדים"), "375", "750", "1125"],
+      [F("Fine oats", "שיבולת שועל דקה"), "420", "840", "1260"], [F("Cocoa", "קקאו"), "105", "210", "315"], [F("Protein powder", "אבקת חלבון"), "270", "540", "810"],
+      [F("Baking powder", "אבקת אפייה"), "20", "40", "60"], [F("Salt", "מלח"), "7", "14", "21"], [F("Chia", "צ'יה"), "45", "90", "135"], [F("Dark chocolate", "שוקולד מריר"), "150–210", "300–420", "450–630"]],
+    steps: [F("Mix everything together into an even mass and pipe into the silicone moulds.", "מערבבים הכל ביחד למסה אחידה, מזלפים לסיליקון.")],
+    notes: [F("<b>Topping:</b> dark chocolate ganache, 1 to 1 sweet cream and chocolate, + chopped toasted pecans.", "<b>ציפוי:</b> גנאש שוקולד מריר, 1 ל-1 שמנת מתוקה ושוקולד, + פיזור פקאן קלוי קצוץ.")],
+    bake: F("At least the next day: 165°C, 11 minutes", "מינימום יום למחרת: 165 מעלות, 11 דקות") },
+
+  { name: F("Poppy seed cake", "עוגת פרג"),
+    cols: [F("6 English tins + silicone / 9 silicone moulds", "6 אינגליש + סיליקון / 9 סיליקונים"), F("×0.8", "X0.80")],
+    rows: [[F("Eggs", "ביצים"), U(12), U(10)], [F("Sugar", "סוכר"), "600", "480"], [F("Oil", "שמן"), "600", "480"], [F("Orange juice + zest", "מיץ תפוזים + זסט"), "600", "480"],
+      [F("Ground poppy seeds", "פרג טחון"), "600", "480"], [F("Flour", "קמח"), "900", "720"], [F("Baking powder", "אבקת אפייה"), "30", "24"], [F("Salt", "מלח"), "30", "24"],
+      [F("Vanilla paste", "מחית וניל"), F("A tablespoon", "כף"), F("A tablespoon", "כף")]],
+    steps: [F("Whisk the eggs and sugar, add the oil gradually.", "עם מטרפה ביצים וסוכר, שמן בהדרגה."), F("Dry ingredients and juice, alternately (not critical).", "יבשים ומיץ לסירוגין (לא קריטי)."),
+      F("600 g per English tin / kugelhopf silicone moulds: fill to the top.", "600 גרם לתבנית אינגליש / סיליקונים של קוגלהוף: למלא עד הסוף.")],
+    bake: F("165°C, about 30 minutes. Muffin: 14–15 minutes (looks a little underdone).", "165 מעלות, כ-30 דקות. מאפין: 14-15 דקות (נראה טיפה לא מוכן).") },
+
+  { name: F("Leek cream", "קרם כרישה"),
+    cols: [F("About half a 4-litre box", "כחצי קופסה 4 ליטר")],
+    rows: [[F("Leek", "כרישה"), F("2 kg (order 3 kg)", "2 ק\"ג (להזמין 3 ק\"ג)")], [F("Butter", "חמאה"), "300"], [F("Sweet cream", "שמנת מתוקה"), "300"], [F("Salt, pepper", "מלח פלפל"), F("To taste", "לפי טעם")]],
+    steps: [F("Cook the finely chopped leek with the butter until really soft.", "לבשל כרישה קצוצה דק עם החמאה עד שממש רכה."),
+      F("Add the sweet cream and keep cooking a little, to a boil.", "להוסיף שמנת מתוקה ולהמשיך לבשל מעט לרתיחה."), F("Salt and pepper to taste, and blend.", "מלח פלפל לפי טעם ולטחון.")],
+    notes: [F("<b>Tomis pastry:</b> 1. Halve the crafin dough lengthwise. Spread leek cream generously right and left all the way, and up and down on only half the dough, not all the way on your side, so the closing sticks. Scatter spinach leaves generously (with stems). Fold in half and cut into 10–11 rectangles. 2. Dip in the seed mix: flax, poppy, sesame, nigella. If it's dry, brush with egg and then dip.",
+              "<b>מאפה תומיס:</b> 1. לחצות לאורך בצק קראפין. למרוח בנדיבות קרם כרישה ימינה ושמאלה עד הסוף, למעלה למטה רק חצי מהבצק ולא עד הסוף בצד שלי, שיידבק הסגירה. לפזר בנדיבות עלי תרד (עם גבעולים). לקפל לחצי ולחתוך ל-10-11 מלבנים. 2. לטבול בתערובת זרעונים: פשתן, פרג, שומשום, קצח. אם יבש, למרוח ביצה ואז לטבול.")] },
+
+  { name: F("Baked cheesecake", "עוגת גבינה אפויה"),
+    cols: [F("5 of 24 cm / 4 of 24 + 2 small", "5 בקוטר 24 / 4 של 24 + 2 קטנות"), F("×2", "X2")],
+    rows: [{ section: F("Base", "תחתית") }, [F("Ground tea biscuits", "פתי בר טחון"), F("180 per large ring, 100 per small", "180 לרינג גדול, 100 לקטן"), "1000"], [F("Melted butter", "חמאה מומסת"), "", F("About 500", "כ-500")],
+      { section: F("Cake", "עוגה") }, [F("Cream cheese", "גבינת שמנת"), "1800", "3600"], [F("Eggs", "ביצים"), U(12), U(24)], [F("Sugar", "סוכר"), "450", "900"], [F("Cornflour", "קורנפלור"), "55", "110"],
+      [F("Lemon zest", "גרידת לימון"), F("From 2 lemons", "מ-2 לימונים"), F("From 4 lemons", "מ-4 לימונים")],
+      { section: F("White chocolate ganache", "גנאש שוקולד לבן") }, [F("Sweet cream", "שמנת מתוקה"), "", "1320"], [F("White chocolate", "שוקולד לבן"), "", "1320"]],
+    steps: [F("Cream cheese and sugar with the whisk until the sugar melts a little, + eggs until combined.", "גבינת שמנת וסוכר עם בלון הקצפה עד שהסוכר קצת נמס, + ביצים לאיחוד."), F("Add the ganache, to a smooth mass.", "הוספת הגנאש למסה חלקה."),
+      F("Put 1550 g in each ring.", "לשים 1550 גרם בכל רינג.")],
+    notes: [F("<b>Topping:</b> 800 sour cream (15% is best), 200 icing sugar, a teaspoon of vanilla. Mix with a whisk and spread in the middle of the cake.", "<b>ציפוי:</b> 800 שמנת חמוצה, עדיף 15%, 200 אבקת סוכר, כפית וניל. לערבב עם מטרפה ולמרוח במרכז העוגה."),
+      F("Ring on baking paper, with foil underneath, wrapped well.", "רינג על נייר אפייה ומתחת נייר כסף, לעטוף טוב.")],
+    bake: F("150°C, 50–55 minutes (small ones 45–50), until it's a light tea-biscuit colour on top and wobbles but is fairly firm.", "150 מעלות, 50-55 דקות (קטנים 45-50), עד שמקבל צבע פתי בר בהיר למעלה, ורוטט אך יחסית יציב.") },
+
+  { name: F("Basque cheesecake (version 1)", "עוגת גבינה באסקית (גרסה 1)"),
+    cols: [F("×1", "X1"), F("×2", "X2"), F("×3", "X3")],
+    rows: [[F("Cream cheese", "גבינת שמנת"), "1000", "2000", "3000"], [F("Icing sugar", "אבקת סוכר"), "380", "760", "1140"], [F("Flour / cornflour", "קמח / קורנפלור"), "37 / 47", "74 / 94", "110 / 140"],
+      [F("Vanilla", "וניל"), "24", "50", "70"], [F("Eggs", "ביצים"), U(7), U(14), U(21)], [F("Sweet cream", "שמנת מתוקה"), "534", "1070", "1600"]],
+    steps: [F("Mix the cream cheese with the icing sugar and cornflour with the paddle, in a bowl big enough for 3 cakes.", "לערבב גבינת שמנת עם אבקת סוכר וקורנפלור בוו גיטרה, בקערה למסה של 3 עוגות."),
+      F("Gradually add the eggs, sweet cream and vanilla.", "להוסיף בהדרגה ביצים, שמנת מתוקה ווניל."), F("Divide between the rings: about 2200 g of cake each.", "לחלק לרינגים, אמור להיות כ-2200 גרם עוגה.")] },
+
+  { name: F("Basque cheesecake (version 2)", "עוגת גבינה באסקית (גרסה 2)"),
+    cols: [F("1 large (24 cm) or 2 small", "1 גדולה (24 ס\"מ) או 2 קטנות"), F("2 small (18 mm / one of 24)", "2 קטנות (18 מ\"מ / אחת של 24)"), F("3 large", "3 גדולות"), F("3 large and 3 small", "3 גדולות ו-3 קטנות")],
+    rows: [[F("Cream cheese", "גבינת שמנת"), "1000", "850", "2550", "3825"], [F("Icing sugar", "אבקת סוכר"), "380", "320", "960", "1440"], [F("Vanilla", "וניל"), "24", "20", "60", "90"],
+      [F("Eggs", "ביצים"), F("7 (385 g)", "7 יח' (385 גרם)"), U(6), U(18), U(27)], [F("Sweet cream", "שמנת מתוקה"), "534", "450", "1350", "2025"], [F("Flour", "קמח"), "47", "40", "120", "180"],
+      [F("Total mass", "מסה"), "2370", "", "", ""]],
+    steps: [F("Weigh everything into a 16-litre bucket (2 small ones can go in a large measuring jug) and blend with a stick blender, trying not to add much air. Strain.", "לשקול הכל בפיילה 16 ליטר (2 קטנות אפשר במד ליטר גדול), לטחון עם בלנדר מוט, להשתדל לא להכניס הרבה אוויר. לסנן."),
+      F("Pour evenly into rings lined with baking paper, crumpled and then flattened (no greasing), according to the number of cakes (comes to a little over ¾ of the height). Small 1 kg, large 1800.", "למזוג שווה בשווה לרינגים מרופדים בנייר אפייה מקומט ואז מיושר (בלי שימון) בהתאם לכמות עוגות שעושים (יוצא קצת יותר מ-¾ גובה). קטנות 1 ק\"ג, גדולות 1800.")],
+    notes: [F("Keeps colouring a little after it comes out of the oven.", "ממשיכה לקבל עוד קצת צבע אחרי יציאה מהתנור.")],
+    bake: F("220°C, 25–33 minutes depending on size. Should be very jiggly, but a little less jiggly in the outer 4 cm. A brown colour that's starting to get dark.", "220 מעלות, 25-33 דקות תלוי בגודל. צריכות להיות ג'יגלי מאוד, אך טיפה פחות ג'יגלי ב-4 ס\"מ החיצוניים. צבע חום שמתחיל להיות כהה.") },
+
+  { name: F("Cream cheese frosting", "קרים צ'יז"),
+    cols: [F("4-litre box", "קופסא של 4 ליטר"), F("2 × 2-litre boxes", "2 קופסאות של 2 ליטר")],
+    rows: [[F("Cream cheese", "קרים צ'יז"), F("1 pack (about a kilo)", "חבילה (כקילו)"), F("2 packs", "2 חבילות")], [F("Butter", "חמאה"), "450", "900"], [F("Icing sugar", "אבקת סוכר"), "1250", "2500"], [F("Vanilla", "וניל"), "30", "60"]],
+    steps: [F("Loosen the cream cheese in the mixer with the paddle and take it out.", "פותחים את הקרים צ'יז במיקסר עם וו גיטרה ומוציאים."),
+      F("Cream the butter, icing sugar and vanilla with the whisk, add the cream cheese gradually on speed 1, and keep mixing (on speed 2 or 3) until firm and even.", "מקרימים עם בלון הקצפה חמאה, אבקת סוכר ווניל, מוסיפים בהדרגה ועל מהירות 1 קרים צ'יז, וממשיכים לערבב (על מהירות 2 או 3) עד שיציב ואחיד.")] },
+
+  { name: F("Brioche", "בריוש"),
+    cols: [F("×1", "X1"), F("×2 (about 15 minutes kneading)", "X2 (כרבע שעה לישה)")],
+    rows: [[F("Stybel flour", "קמח שטיבל"), "2000", "4000"], [F("Bread improver", "משפר אפייה"), "10", "20"], [F("Dry yeast", "שמרים יבשים"), "30", "60"], [F("Salt", "מלח"), "45", "90"],
+      [F("Sugar", "סוכר"), "260", "520"], [F("Eggs", "ביצים"), "1320", "2640"], [F("Butter", "חמאה"), "1000", "2000"], [F("Raisins soaked in rum for an hour", "צימוקים ברום שעה"), "550", "1100"]],
+    steps: [F("Eggs, sugar, salt, flour and bread improver at the bottom. Knead until the flour comes together.", "ביצים, סוכר, מלח, קמח ומשפר אפייה למטה. לישה עד שנאסף הקמח."),
+      F("Add the dry yeast, 5 minutes of slow kneading.", "להוסיף שמרים יבשים, 5 דקות לישה איטית."), F("Add the butter in cubes, 5 minutes on speed 2.", "להוסיף חמאה בקוביות, 5 דקות מהירות 2.")],
+    notes: [F("The dough should be smooth at the end and come away from the sides.", "הבצק צריך להיות חלק בסוף, ולהתנתק מהדפנות."),
+      F("For kugelhopf: soak raisins (15–20% of the mass) in rum for an hour, then drain and add at the butter stage.", "אם לקוגלהוף: להשרות צימוקים 15-20% מהמסה ברום שעה ואז לסנן ולהוסיף בשלב של החמאה.")],
+    bake: F("For doughnuts: 170°C, 12 minutes", "לסופגניות: 170 מעלות, 12 דקות") },
+
+  { name: F("Doughnut fillings", "מילויים לסופגניות"),
+    cols: [F("Amount", "כמות")],
+    rows: [[F("Whipped cream", "קצפת"), F("1 litre sweet cream, 50–100 vanilla pudding", "1 ליטר שמנת מתוקה, 50-100 פודינג וניל")],
+      [F("Nutella pâtissière", "נוטלה פטיסייר"), F("1 kg pastry cream, 200 g Nutella", "1 ק\"ג קרם פטיסייר, 200 ג' נוטלה")],
+      [F("Pâtissière (pastry cream)", "פטיסייר"), F("To be added", "יתווסף בהמשך")]] },
+
+  { name: F("Shortcrust (prich)", "פריך"),
+    cols: [F("×1", "X1"), F("×0.5", "X0.5")],
+    rows: [[F("Butter", "חמאה"), "1500", "750"], [F("Sugar", "סוכר"), "250", "125"], [F("Icing sugar", "אבקת סוכר"), "600", "300"], [F("Salt", "מלח"), "25", "12"],
+      [F("Eggs", "ביצים"), U(10), U(5)], [F("Flour", "קמח"), "2500", "1250"], [F("Ground almonds", "שקד טחון"), "300", "150"]],
+    steps: [F("Butter + flour.", "חמאה + קמח."), F("Sugars.", "סוכרים."), F("Eggs last.", "ביצים בסוף.")],
+    bake: F("About 170°C for 15–20 minutes, for a large tart", "כ-170 מעלות ל-15-20 דקות לטארט גדול") },
+
+  { name: F("Alfajores", "אלפחורס"),
+    cols: [F("×1", "X1"), F("×1.5", "X1.5"), F("×2", "X2")],
+    rows: [[F("Butter", "חמאה"), "360", "540", "720"], [F("Icing sugar", "אבקת סוכר"), "260", "390", "520"], [F("Egg yolks", "חלמונים"), F("8 / 200 g", "8 יח' / 200 גרם"), F("12 / 300 g", "12 יח' / 300 גרם"), "400"],
+      [F("Flour", "קמח"), "420", "630", "840"], [F("Cornflour", "קורנפלור"), "360", "540", "720"], [F("Baking powder", "אבקת אפייה"), "10", "15", "20"],
+      [F("Lemon zest", "גרידת לימון"), F("From 1 lemon", "מלימון אחד"), F("From 2", "משניים"), "20"], [F("Dulce de leche", "ריבת חלב"), F("About 700 g", "כ-700 גרם"), F("About 1 kg", "כ-1 ק\"ג"), F("About 1.4 kg", "כ-1.4 ק\"ג")]],
+    steps: [F("Cream the sugar and butter. Yolks gradually, then the rest of the ingredients.", "קרמז' סוכר וחמאה. חלמונים בהדרגה, ואז שאר החומרים."),
+      F("Divide between trays and roll out between 2 sheets of baking paper to about 3–4 mm thick. Ideally into a large rectangle.", "לחלק למגשים, לרדד בין 2 ניירות אפייה לעובי של כ-3-4 מ\"מ. רצוי למלבן גדול."),
+      F("Mark and cut with the harmonica into 4.2 × 5.5 cm rectangles.", "לסמן ולחתוך עם הרמוניקה למלבנים של 4.2X5.5 ס\"מ.")],
+    bake: F("165°C, 11 minutes", "165 מעלות, 11 דקות") },
+
+  { name: F("Bread pudding", "ברד פודינג"),
+    cols: [F("1 tray", "X1 מגש")],
+    rows: [[F("Baked croissants", "קוראסונים אפויים"), F("Enough for a full tray", "בכמות של מגש עמוס")], [F("Milk", "חלב"), F("3 litres", "3 ליטר")], [F("Eggs", "ביצים"), U(18)],
+      [F("Brown / white sugar", "סוכר חום/לבן"), "800"], [F("Vanilla", "וניל"), F("By eye, about 20 g", "לפי העין, כ-20 גרם")], [F("Cinnamon", "קינמון"), F("By eye, about a tablespoon", "לפי העין, כ-כף")],
+      [F("Mashed bananas / chocolate chips", "בננות מעוכות / שוקולד צ'יפס"), ""]],
+    steps: [F("Cut the croissants into large cubes.", "לחתוך את הקוראסונים לקוביות גדולות."), F("Mix everything well in a large measuring jug and pour into a large tray, mix.", "לערבב הכל טוב במד ליטר גדול ולשפוך במגש גדול, לערבב."),
+      F("Let it sit about 10 minutes, mix again, another 5 minutes.", "שיישב כ-10 דקות, לערבב שוב, עוד 5 דקות.")],
+    bake: F("165°C, about 35 minutes", "165 מעלות, כ-35 דקות") },
+
+  { name: F("Syrniki", "סירניק"),
+    cols: [F("2 kg cheese", "X2 ק\"ג"), F("5 kg cheese", "X5 ק\"ג")],
+    rows: [[F("Dvorak cheese", "גבינת דבורק"), F("2 kg", "2 ק\"ג"), F("5 kg", "5 ק\"ג")], [F("Flour", "קמח"), "236", "590"], [F("Semolina", "סולת"), "190", "475"], [F("Sugar", "סוכר"), "310", "775"],
+      [F("Vanilla", "וניל"), "10", "25"], [F("Eggs", "ביצים"), U(6), U(15)]],
+    steps: [F("Mix the flour, semolina, sugar, vanilla and eggs in a bowl with a whisk.", "לערבב בקערה עם מטרפה קמח, סולת, סוכר, וניל וביצים."), F("Add the Dvorak cheese and mix well until the colour is even.", "להוסיף גבינת דבורק ולערבב טוב עד לצבע אחיד."),
+      F("Cover with cling film and rest the mass for a quarter of an hour, so the semolina soaks up the liquid.", "לכסות בניילון ולתת למסה רבע שעה מנוחה לספיגה של הנוזלים בסולת."),
+      F("Roll into logs about 5 cm thick. Cut into slices about 3.5–4 cm thick.", "גלגול נקניקים בעובי של כ-5 ס\"מ. חיתוך לפרוסות של כ-3.5-4 ס\"מ עובי."),
+      F("Fry about a minute on each side, just to a brown pancake colour, 500–1000 on the induction.", "טיגון כדקה מכל צד, רק לצבע של פנקייק חום, 500-1000 באינדוקציה."),
+      F("Into the fridge wrapped in cling film (once no longer hot).", "מקרר עטוף בניילון נצמד (כשכבר לא חם).")] },
+
+  { name: F("Cinnabon", "סינבון"),
+    cols: [F("×8", "X8"), F("×12", "X12")],
+    rows: [{ section: F("Dough", "בצק") }, [F("Lukewarm milk", "חלב פושר"), "2880", "4320"], [F("Dry yeast", "שמרים יבשים"), "40", "60"], [F("Sugar", "סוכר"), "960", "1440"], [F("Eggs", "ביצים"), "24", "36"],
+      [F("Bread flour", "קמח לחם"), "5760", "8640"], [F("Butter at room temperature", "חמאה בטמפ' חדר"), "760", "1140"], [F("Salt", "מלח"), "112", "170"],
+      { section: F("Filling (×10)", "מלית (X10)") }, [F("Dark brown sugar", "סוכר חום כהה"), "3600", ""], [F("Cinnamon", "קינמון"), "200", ""], [F("Soft butter", "חמאה רכה"), "1200", ""]] },
+
+  { name: F("Chia oats (chibolet)", "צ'יבולת"),
+    cols: [F("1 portion", "מנה"), F("×1 = 27 portions", "X1 = 27 מנות"), F("×1.5 = 41 portions", "X1.5 = 41 מנות"), F("48 portions (4 regular days)", "48 מנות (4 ימים רגילים)")],
+    rows: [[F("Oats", "קוואקר"), "36", "1000", "1500", "1730"], [F("Chia", "צ'יה"), "9", "250", "375", "430"], [F("Almond milk", "חלב שקדים"), "125", "3500", "5250", "6000"], [F("Total mass", "מסה"), "170", "4750", "7125", "8160"]],
+    notes: [F("Sun–Thu: 8 for Weizman + 4 for 135.", "ראשון עד חמישי: 8 לוייצמן + 4 ל-135."), F("Fri–Sat: 12–14 for Weizman, 6 for 135.", "שישי, שבת: 12-14 לוייצמן, 6 ל-135.")] }
+];
+
 // The cold cup, photographed (540x660). lines: the cup's 4 lines, numbered from the bottom as in malbencoldglass.jpg; y is the line's height in the photo, x the cup's right edge there (where the arrow points).
 const GLASS = { w: 540, h: 660,
   lines: { 1: { y: 582, x: 432 }, 2: { y: 520, x: 440 }, 3: { y: 315, x: 462 }, 4: { y: 125, x: 488 } },
@@ -958,7 +1267,7 @@ function renderBar() {
   const lb = document.getElementById("lang");
   lb.textContent = S.lang === "he" ? "English" : "עברית";
   lb.setAttribute("lang", S.lang === "he" ? "en" : "he");
-  document.getElementById("views").innerHTML = ["drinks", "baking", "branches"].map(v =>
+  document.getElementById("views").innerHTML = ["drinks", "food", "baking", "branches"].map(v =>
     `<button data-view="${v}" aria-pressed="${S.view === v}">${t(UI[v])}</button>`).join("");
 }
 
@@ -1081,6 +1390,33 @@ function renderBaking() {
     </div>`;
 }
 
+function renderFood() {
+  const build = (b) => `<div class="build"><h4>${t(b.name)}</h4><ol class="layers">${b.layers.map(l => `<li>${t(l)}</li>`).join("")}</ol></div>`;
+  const amt = (a) => typeof a === "string" ? `<td class="num">${a}</td>` : `<td>${t(a)}</td>`;
+  const list = (arr) => `<ul class="checks">${arr.map(x => `<li>${t(x)}</li>`).join("")}</ul>`;
+  const recipe = (r) => `<li><details><summary><h4>${t(r.name)}</h4></summary><div class="phase-body">
+    <div class="tbl"><table class="bake recipe"><thead><tr><th>${t(UI.ingredients)}</th>${r.cols.map(c => `<th>${t(c)}</th>`).join("")}</tr></thead>
+      <tbody>${r.rows.map(row => row.section ? `<tr class="sec"><th colspan="${r.cols.length + 1}">${t(row.section)}</th></tr>`
+        : `<tr><td>${t(row[0])}</td>${row.slice(1).map(amt).join("")}</tr>`).join("")}</tbody></table></div>
+    ${r.steps ? `<h5>${t(UI.method)}</h5><ol class="checks">${r.steps.map(x => `<li>${t(x)}</li>`).join("")}</ol>` : ""}
+    ${r.bake ? `<p class="flush"><b>${t(UI.bakeTime)}:</b> ${t(r.bake)}</p>` : ""}
+    ${r.notes ? list(r.notes) : ""}
+  </div></details></li>`;
+  app.innerHTML = `
+    <div class="sheet">
+      <section class="card wide"><h3>${t(UI.toasts)}</h3><p class="small flush">${t(UI.layersNote)}</p><div class="builds">${TOASTS.map(build).join("")}</div></section>
+      <section class="card wide"><h3>${t(UI.sandwiches)}</h3><div class="builds">${SANDWICHES.map(build).join("")}</div></section>
+      <section class="card"><h3>${t(UI.saucesSalads)}</h3>
+        <h5>${t(UI.sauces)}</h5>${list(SAUCES)}<h5>${t(UI.salads)}</h5>${list(SALADS)}
+        <p class="flush">${txt(TODO(UI.recipesLater.en, UI.recipesLater.he))}</p></section>
+      <section class="card"><h3>${t(UI.shelfLife)}</h3><div class="tbl"><table class="bake">
+        <thead><tr><th>${t(UI.product)}</th><th>${t(UI.keeps)}</th></tr></thead>
+        <tbody>${SHELF.map(([i, k]) => `<tr><td>${t(i)}</td><td>${t(k)}</td></tr>`).join("")}</tbody></table></div></section>
+      <section class="card wide"><h3>${t(UI.pastryKitchen)}</h3><p class="small flush">${t(UI.gramsNote)}</p>
+        <ol class="phases">${PASTRY.map(recipe).join("")}</ol></section>
+    </div>`;
+}
+
 // Ticks are saved on this device and cleared each new day.
 function ticks() {
   const today = new Date().toDateString();
@@ -1147,6 +1483,7 @@ function render() {
   renderBar();
   if (S.view === "branches") renderBranches();
   else if (S.view === "baking") renderBaking();
+  else if (S.view === "food") renderFood();
   else renderDrinks();
 }
 
