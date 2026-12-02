@@ -99,6 +99,7 @@ main { padding-block: 28px 64px; }
 .steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; counter-increment: s; }
 .steps li::before { content: counter(s); font-weight: 700; font-size: 15px; color: var(--accent); text-align: center; border: 1.5px solid var(--accent); border-radius: 50%; width: 28px; height: 28px; line-height: 25px; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .steps li p { margin: 2px 0 0; }
+.steps li .pad, .focus .pad { grid-column: 2; align-self: start; justify-self: start; padding: 10px 12px; }
 .steps h3 { font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 10px 0 -4px; }
 .steps li.group { display: block; counter-increment: none; }
 .steps li.group::before { content: none; }
@@ -343,15 +344,17 @@ const UI = {
                 he: "המתכונים זהים בכל הסניפים. כאן מופיע מה ששונה בין סניף לסניף." }
 };
 
-// Steps shared by many drinks. Drinks that pull the shot somewhere special use SHOT.slice(0, 4), their own step, then SHOT_STOP.
-const SHOT_STOP = { en: "Stop at about 36 g of liquid. A good shot takes 20–30 seconds; 25–27 seconds is best.", he: "לעצור בכ-36 גרם משקה. זמן תקין לאספרסו: 20–30 שניות, הזמן הכי טוב: 25–27 שניות." };
-const SHOT = [
-  { en: "Take out the portafilter, flush the group head for 2 seconds and wipe the basket dry.", he: "להוציא את הידית, לשטוף את ראש המכונה 2 שניות ולנגב את הסלסלה." },
+// Steps shared by many drinks. Drinks that pull the shot somewhere special use SHOT_PREP, their own step, then SHOT_STOP.
+// A step with `pad` shows the group's keypad with those buttons lit (see pad()).
+const SHOT_STOP = { en: "The shot should give you 36 g of liquid within 20–30 seconds; 25–27 seconds is best.", he: "המיצוי צריך לתת 36 גרם משקה תוך 20–30 שניות. הזמן הכי טוב: 25–27 שניות." };
+const SHOT_PREP = [
+  { en: "Take out the portafilter and flush the group: press the spiral (the right button), then press it again to stop.", he: "להוציא את הידית ולשטוף את ראש המכונה: ללחוץ על הספירלה (הכפתור הימני), ואז ללחוץ שוב כדי לעצור.", pad: { display: "93.5", on: ["spiral"] } },
+  { en: "Clean the basket with the brush.", he: "לנקות את הסלסלה עם המברשת." },
   { en: "Grind 18 g of coffee into the basket.", he: "לטחון 18 גרם קפה לתוך הסלסלה." },
   { en: "Level the grounds and tamp straight and firm.", he: "ליישר את הקפה ולדחוס ישר וחזק." },
-  { en: "Lock the portafilter in and start the shot right away.", he: "להכניס את הידית ולהתחיל את המיצוי מיד." },
-  SHOT_STOP
+  { en: "Lock the portafilter in and start the shot right away.", he: "להכניס את הידית ולהתחיל את המיצוי מיד." }
 ];
+const SHOT = [...SHOT_PREP, SHOT_STOP];
 const STEAM = (foam) => [
   { en: "Fill the pitcher with cold milk up to the bottom of the spout.", he: "למלא את הכד בחלב קר עד תחתית הפייה." },
   { en: "Purge the steam wand for a second, then put the tip just under the milk surface.", he: "לשחרר אדים מהמקציף לשנייה, ואז להכניס את הקצה ממש מתחת לפני החלב." },
@@ -375,7 +378,7 @@ const DRINKS = [
     coffee: { en: "18 g → 36 g", he: "18 ג' ← 36 ג'" },
     milk: { en: "None", he: "בלי" },
     time: { en: "20–30 s (best 25–27)", he: "20–30 שנ' (הכי טוב 25–27)" },
-    steps: [...SHOT, { en: "Serve right away with a glass of water.", he: "להגיש מיד עם כוס מים." }],
+    steps: SHOT,
     tip: { en: "Running fast and sour: grind finer. Running slow and bitter: grind coarser. Change one step at a time.", he: "יוצא מהר וחמוץ: לטחון דק יותר. יוצא לאט ומר: לטחון גס יותר. לשנות בכל פעם שלב אחד." }
   },
   {
@@ -387,7 +390,7 @@ const DRINKS = [
     milk: { en: "On the side if asked", he: "בצד, לפי בקשה" },
     steps: [
       { en: "Fill the cup two-thirds with hot water from the machine.", he: "למלא שני שלישים מהכוס במים חמים מהמכונה." },
-      ...SHOT.slice(0, 4),
+      ...SHOT_PREP,
       { en: "Let the shot run straight onto the water. This keeps the crema on top.", he: "לתת לאספרסו לרדת ישר על המים. כך הקרמה נשארת למעלה." },
       SHOT_STOP,
       { en: "Serve. Offer milk on the side.", he: "להגיש. להציע חלב בצד." }
@@ -403,7 +406,7 @@ const DRINKS = [
     milk: { en: "60–65°C, thick foam", he: "60–65°C, קצף עבה" },
     steps: [
       G("Coffee", "קפה"),
-      ...SHOT.slice(0, 4),
+      ...SHOT_PREP,
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
       SHOT_STOP,
       G("Milk", "חלב"),
@@ -422,7 +425,7 @@ const DRINKS = [
     milk: { en: "60–65°C, thin foam", he: "60–65°C, קצף דק" },
     steps: [
       G("Coffee", "קפה"),
-      ...SHOT.slice(0, 4),
+      ...SHOT_PREP,
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
       SHOT_STOP,
       G("Milk", "חלב"),
@@ -441,7 +444,7 @@ const DRINKS = [
     milk: { en: "60°C, very thin foam", he: "60°C, קצף דק מאוד" },
     steps: [
       G("Coffee", "קפה"),
-      ...SHOT.slice(0, 4),
+      ...SHOT_PREP,
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
       SHOT_STOP,
       G("Milk", "חלב"),
@@ -476,7 +479,7 @@ const DRINKS = [
     steps: [
       ICE,
       { en: "Pour cold milk to about two-thirds.", he: "למזוג חלב קר עד כשני שלישים." },
-      ...SHOT.slice(0, 4),
+      ...SHOT_PREP,
       { en: "Pull the shot into a small pitcher.", he: "למצות את האספרסו לכד קטן." },
       SHOT_STOP,
       { en: "Pour the shot slowly over the milk. Milk and shot together reach the third line.", he: "למזוג את האספרסו לאט מעל החלב. החלב והאספרסו יחד מגיעים עד הקו השלישי." },
@@ -1314,6 +1317,7 @@ function renderDrinks() {
     body = `<div class="focus" aria-live="polite">
       <div class="focus-count">${t(UI.step)} ${i + 1} ${t(UI.of)} ${steps.length}</div>
       <p class="focus-text">${txt(steps[i])}</p>
+      ${steps[i].pad ? pad(steps[i].pad) : ""}
       <div class="dots">${steps.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("")}</div>
       <div class="focus-nav">
         <button class="btn ghost" data-step="-1" ${i === 0 ? "disabled" : ""}>${t(UI.back)}</button>
@@ -1323,7 +1327,7 @@ function renderDrinks() {
   } else {
     body = `<ol class="steps">${d.steps.map(s => s.group
       ? `<li class="group"><h3>${t(s)}</h3></li>`
-      : `<li><p>${txt(s)}</p></li>`).join("")}</ol>
+      : `<li><p>${txt(s)}</p>${s.pad ? pad(s.pad) : ""}</li>`).join("")}</ol>
       ${d.tip ? `<div class="tip"><strong>${t(UI.tip)}:</strong> ${t(d.tip)}</div>` : ""}`;
   }
 
