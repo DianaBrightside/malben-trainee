@@ -337,11 +337,13 @@ const STEAM = (foam) => [
   { en: "Fill the pitcher with cold milk up to the bottom of the spout.", he: "למלא את הכד בחלב קר עד תחתית הפייה." },
   { en: "Purge the steam wand for a second, then put the tip just under the milk surface.", he: "לשחרר אדים מהמקציף לשנייה, ואז להכניס את הקצה ממש מתחת לפני החלב." },
   foam,
-  { en: "Sink the tip a little deeper so the milk spins, and heat to 60–65°C. The pitcher is too hot to hold for more than 3 seconds.", he: "להוריד את הקצה מעט עמוק יותר כדי שהחלב יסתובב, ולחמם ל-60–65°C. הכד חם מדי להחזקה יותר מ-3 שניות." },
+  { en: "Sink the tip a little deeper so the milk spins, and heat it until the pitcher is too hot to hold for more than 3 seconds.", he: "להוריד את הקצה מעט עמוק יותר כדי שהחלב יסתובב, ולחמם עד שהכד חם מדי להחזקה יותר מ-3 שניות." },
   { en: "Wipe the wand with the damp cloth and purge it again.", he: "לנגב את המקציף במטלית לחה ולשחרר אדים שוב." },
   { en: "Tap the pitcher on the counter and swirl until the milk is glossy.", he: "לדפוק את הכד קלות על השיש ולסובב עד שהחלב מבריק." }
 ];
 const G = (en, he) => ({ group: true, en, he });
+// Hot drinks come in a small and a big cup.
+const SIZES = { en: "Sizes: small and big", he: "גדלים: קטן וגדול" };
 // Cold milk drinks: after the syrup or chocolate, ice to the top and milk to the third line; most finish with foam.
 const ICE = { en: "Fill the cup with ice all the way to the top.", he: "ממלאים את הכוס בקרח עד למעלה." };
 const COLD_MILK = [ICE, { en: "Pour the milk up to the third line.", he: "מוזגים את החלב עד הקו השלישי." }];
@@ -363,7 +365,7 @@ const DRINKS = [
     id: "americano",
     name: { en: "Americano", he: "אמריקנו" },
     about: { en: "Espresso poured over hot water.", he: "אספרסו שנמזג מעל מים חמים." },
-    cup: { en: "Sizes: small and big", he: "גדלים: קטן וגדול" },
+    cup: SIZES,
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "On the side if asked", he: "בצד, לפי בקשה" },
     steps: [
@@ -376,61 +378,23 @@ const DRINKS = [
     tip: { en: "Water first, coffee second. The other way round breaks the crema.", he: "קודם מים, אחר כך קפה. בסדר ההפוך הקרמה נהרסת." }
   },
   {
-    id: "cappuccino",
-    name: { en: "Cappuccino", he: "קפוצ'ינו" },
-    about: { en: "Espresso with steamed milk and a thick layer of foam.", he: "אספרסו עם חלב מוקצף ושכבת קצף עבה." },
-    cup: { en: "180 ml", he: "180 מ\"ל" },
-    coffee: { en: "Double shot", he: "כפול" },
-    milk: { en: "60–65°C, thick foam", he: "60–65°C, קצף עבה" },
+    id: "hafuch",
+    name: { en: "Hafuch (cappuccino / latte)", he: "הפוך" },
+    about: { en: "Espresso with steamed milk. We don't have cappuccino, latte or flat white: it's all hafuch, made with as much foam and as many shots as the customer wants.", he: "אספרסו עם חלב מוקצף. אצלנו אין קפוצ'ינו, לאטה או פלאט וייט: הכל הפוך, לפי כמות הקצף והשוטים שהלקוח רוצה." },
+    cup: SIZES,
+    coffee: { en: "As many shots as the customer wants", he: "כמה שוטים שהלקוח רוצה" },
+    milk: { en: "As much foam as the customer wants", he: "כמה קצף שהלקוח רוצה" },
     steps: [
       G("Coffee", "קפה"),
       ...SHOT_PREP,
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
       SHOT_STOP,
       G("Milk", "חלב"),
-      ...STEAM({ en: "Let air in (a soft “tsss” sound) until the pitcher feels warm, about 5 seconds. Aim for about 1.5 cm of foam.", he: "להכניס אוויר (צליל \"טססס\" רך) עד שהכד מרגיש פושר, כ-5 שניות. המטרה כ-1.5 ס\"מ קצף." }),
+      ...STEAM({ en: "Let air in (a soft “tsss” sound). The more air, the more foam: about 5 seconds for a lot of foam, 2–3 seconds for a little, 1–2 seconds for very thin foam.", he: "להכניס אוויר (צליל \"טססס\" רך). ככל שיותר אוויר, יותר קצף: כ-5 שניות להרבה קצף, 2–3 שניות למעט, שנייה-שתיים לקצף דק מאוד." }),
       G("Pour", "מזיגה"),
-      { en: "Pour into the middle of the cup from high up, then bring the pitcher close and finish with the foam.", he: "למזוג למרכז הכוס מגובה, ואז לקרב את הכד ולסיים עם הקצף." }
+      { en: "Pour into the middle of the cup, fill to the top and finish with the foam.", he: "למזוג למרכז הכוס, למלא עד למעלה ולסיים עם הקצף." }
     ],
     tip: { en: "Steam the milk while the shot is running so both are ready together.", he: "להקציף את החלב בזמן שהאספרסו יורד, כדי ששניהם יהיו מוכנים יחד." }
-  },
-  {
-    id: "latte",
-    name: { en: "Latte", he: "לאטה" },
-    about: { en: "Espresso with more milk and a thin layer of foam.", he: "אספרסו עם יותר חלב ושכבת קצף דקה." },
-    cup: { en: "300 ml", he: "300 מ\"ל" },
-    coffee: { en: "Double shot", he: "כפול" },
-    milk: { en: "60–65°C, thin foam", he: "60–65°C, קצף דק" },
-    steps: [
-      G("Coffee", "קפה"),
-      ...SHOT_PREP,
-      { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
-      SHOT_STOP,
-      G("Milk", "חלב"),
-      ...STEAM({ en: "Let air in only briefly, about 2–3 seconds. Aim for about 1 cm of foam.", he: "להכניס אוויר לזמן קצר בלבד, כ-2–3 שניות. המטרה כ-1 ס\"מ קצף." }),
-      G("Pour", "מזיגה"),
-      { en: "Tilt the cup, pour slowly into the middle and fill to the top.", he: "להטות את הכוס, למזוג לאט למרכז ולמלא עד למעלה." }
-    ],
-    tip: { en: "Glossy milk with no big bubbles. If you see bubbles, tap and swirl more.", he: "חלב מבריק בלי בועות גדולות. אם יש בועות, לדפוק ולסובב עוד." }
-  },
-  {
-    id: "flatwhite",
-    name: { en: "Flat white", he: "פלאט וייט" },
-    about: { en: "Smaller and stronger than a latte, with very thin foam.", he: "קטן וחזק יותר מלאטה, עם קצף דק מאוד." },
-    cup: { en: "180 ml", he: "180 מ\"ל" },
-    coffee: { en: "Double shot", he: "כפול" },
-    milk: { en: "60°C, very thin foam", he: "60°C, קצף דק מאוד" },
-    steps: [
-      G("Coffee", "קפה"),
-      ...SHOT_PREP,
-      { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
-      SHOT_STOP,
-      G("Milk", "חלב"),
-      ...STEAM({ en: "Let air in for only 1–2 seconds. Aim for about 0.5 cm of foam.", he: "להכניס אוויר לשנייה-שתיים בלבד. המטרה כ-0.5 ס\"מ קצף." }),
-      G("Pour", "מזיגה"),
-      { en: "Pour low and close to the surface so the coffee colour stays visible around the edge.", he: "למזוג נמוך וקרוב לפני השטח, כך שצבע הקפה נשאר נראה בשוליים." }
-    ],
-    tip: { en: "A flat white is about the coffee taste. Keep the milk a little cooler than a latte.", he: "בפלאט וייט טעם הקפה במרכז. לחמם את החלב מעט פחות מבלאטה." }
   },
   {
     id: "macchiato",
@@ -469,9 +433,9 @@ const DRINKS = [
     id: "hotchoc",
     name: { en: "Hot chocolate", he: "שוקו חם" },
     about: { en: "Steamed milk with chocolate.", he: "חלב מוקצף עם שוקולד." },
-    cup: { en: "300 ml", he: "300 מ\"ל" },
+    cup: SIZES,
     coffee: { en: "None", he: "בלי" },
-    milk: { en: "65°C, thin foam", he: "65°C, קצף דק" },
+    milk: { en: "Thin foam", he: "קצף דק" },
     steps: [
       { en: "Add the chocolate to the cup. Amount: fill in Malben's recipe.", he: "לשים את השוקולד בכוס. כמות: להשלים לפי המתכון של מלבן.", todo: true },
       ...STEAM({ en: "Let air in for 2–3 seconds for a thin foam.", he: "להכניס אוויר 2–3 שניות לקצף דק." }),
