@@ -99,6 +99,9 @@ main { padding-block: 28px 64px; }
 .steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; counter-increment: s; }
 .steps li::before { content: counter(s); font-weight: 700; font-size: 15px; color: var(--accent); text-align: center; border: 1.5px solid var(--accent); border-radius: 50%; width: 28px; height: 28px; line-height: 25px; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .steps li p { margin: 2px 0 0; }
+.more { grid-column: 2; }
+.more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 15px; margin-top: 4px; }
+.more .steps { margin-top: 12px; border-inline-start: 2px solid var(--line); padding-inline-start: 14px; }
 .steps li .pad, .focus .pad { grid-column: 2; align-self: start; justify-self: start; padding: 10px 12px; }
 .steps h3 { font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 10px 0 -4px; }
 .steps li.group { display: block; counter-increment: none; }
@@ -292,6 +295,7 @@ const UI = {
   milk: { en: "Milk", he: "חלב" },
   time: { en: "Time", he: "זמן" },
   tip: { en: "Tip", he: "טיפ" },
+  seeShot: { en: "See the espresso steps", he: "לשלבי הכנת האספרסו" },
   stepMode: { en: "Step by step", he: "שלב אחר שלב" },
   allSteps: { en: "All steps", he: "כל השלבים" },
   step: { en: "Step", he: "שלב" },
@@ -345,19 +349,20 @@ const UI = {
                 he: "המתכונים זהים בכל הסניפים. כאן מופיע מה ששונה בין סניף לסניף." }
 };
 
-// Steps shared by many drinks. Drinks that pull the shot somewhere special use SHOT_PREP, their own step, then SHOT_STOP.
+// How to make the espresso. Only the Espresso page lists these; other coffee drinks have one MAKE_SHOT step
+// whose "see the espresso steps" opens this list (shotMore).
 // A step with `pad` shows the group's keypad with those buttons lit (see pad()).
-const SHOT_STOP = { en: "The shot should give you 36 g of liquid within 20–30 seconds; 25–27 seconds is best.", he: "המיצוי צריך לתת 36 גרם משקה תוך 20–30 שניות. הזמן הכי טוב: 25–27 שניות." };
-const SHOT_PREP = [
+const SHOT = [
   { en: "Take out the portafilter and flush the group: press the spiral (the right button), then press it again to stop.", he: "להוציא את הידית ולשטוף את ראש המכונה: ללחוץ על הספירלה (הכפתור הימני), ואז ללחוץ שוב כדי לעצור.", pad: { display: "93.5", on: ["spiral"] } },
   { en: "Clean the basket with the brush.", he: "לנקות את הסלסלה עם המברשת." },
   { en: "Grind 18 g of coffee into the basket.", he: "לטחון 18 גרם קפה לתוך הסלסלה." },
   { en: "Level the grounds and tamp straight and firm.", he: "ליישר את הקפה ולדחוס ישר וחזק." },
-  { en: "Lock the portafilter in and start the shot right away.", he: "להכניס את הידית ולהתחיל את המיצוי מיד." }
+  { en: "Lock the portafilter in and start the shot right away.", he: "להכניס את הידית ולהתחיל את המיצוי מיד." },
+  { en: "The shot should give you 36 g of liquid within 20–30 seconds; 25–27 seconds is best.", he: "המיצוי צריך לתת 36 גרם משקה תוך 20–30 שניות. הזמן הכי טוב: 25–27 שניות." },
+  // We only have double portafilters, so one shot (a regular / short espresso) is one side of a double.
+  { en: "<b>One shot (regular, short espresso):</b> we only have double portafilters. Put two separate pitchers under the two spouts and use the espresso from one side.", he: "<b>שוט אחד (רגיל, אספרסו קצר):</b> יש לנו רק ידיות כפולות. שמים שני פיצ'רים נפרדים מתחת לשני הפיות ולוקחים את האספרסו מצד אחד." }
 ];
-const SHOT = [...SHOT_PREP, SHOT_STOP];
-// We only have double portafilters, so one shot (a regular / short espresso) is one side of a double.
-const ONE_SHOT = { en: "<b>One shot (regular, short espresso):</b> we only have double portafilters. Put two separate pitchers under the two spouts and use the espresso from one side.", he: "<b>שוט אחד (רגיל, אספרסו קצר):</b> יש לנו רק ידיות כפולות. שמים שני פיצ'רים נפרדים מתחת לשני הפיות ולוקחים את האספרסו מצד אחד." };
+const MAKE_SHOT = (en, he) => ({ en, he, shot: true });
 // Espresso, macchiato and cortado: one shot unless the customer says "double", which goes in the small hafuch cup.
 const REGULAR = { en: "One shot. Double (כפול) only if the customer says so", he: "שוט אחד. כפול רק אם הלקוח מבקש" };
 // `menu` is the shorter text shown under the drink's name in the Drinks menu.
@@ -395,7 +400,7 @@ const DRINKS = [
     coffee: REGULAR,
     milk: { en: "None", he: "בלי" },
     time: { en: "20–30 s (best 25–27)", he: "20–30 שנ' (הכי טוב 25–27)" },
-    steps: [...SHOT, ONE_SHOT],
+    steps: SHOT,
     tip: { en: "Running fast and sour: grind finer. Running slow and bitter: grind coarser. Change one step at a time.", he: "יוצא מהר וחמוץ: לטחון דק יותר. יוצא לאט ומר: לטחון גס יותר. לשנות בכל פעם שלב אחד." }
   },
   {
@@ -407,9 +412,7 @@ const DRINKS = [
     milk: { en: "On the side if asked", he: "בצד, לפי בקשה" },
     steps: [
       { en: "Fill the cup two-thirds with hot water from the machine.", he: "למלא שני שלישים מהכוס במים חמים מהמכונה." },
-      ...SHOT_PREP,
-      { en: "Let the shot run straight onto the water. This keeps the crema on top.", he: "לתת לאספרסו לרדת ישר על המים. כך הקרמה נשארת למעלה." },
-      SHOT_STOP,
+      MAKE_SHOT("Make the espresso straight onto the water. This keeps the crema on top.", "להכין את האספרסו ישר על המים. כך הקרמה נשארת למעלה."),
       { en: "Serve. Offer milk on the side.", he: "להגיש. להציע חלב בצד." }
     ],
     tip: { en: "Water first, coffee second. The other way round breaks the crema.", he: "קודם מים, אחר כך קפה. בסדר ההפוך הקרמה נהרסת." }
@@ -423,10 +426,7 @@ const DRINKS = [
     milk: { en: "As much foam as the customer wants", he: "כמה קצף שהלקוח רוצה" },
     steps: [
       G("Coffee", "קפה"),
-      ...SHOT_PREP,
-      { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
-      SHOT_STOP,
-      ONE_SHOT,
+      MAKE_SHOT("Make the espresso straight into the cup.", "להכין את האספרסו ישר לכוס."),
       ...HAFUCH_MILK
     ],
     tip: { en: "Steam the milk while the shot is running so both are ready together.", he: "להקציף את החלב בזמן שהאספרסו יורד, כדי ששניהם יהיו מוכנים יחד." }
@@ -439,8 +439,7 @@ const DRINKS = [
     coffee: REGULAR,
     milk: { en: "1–2 spoons of foam", he: "1–2 כפות קצף" },
     steps: [
-      ...SHOT,
-      ONE_SHOT,
+      MAKE_SHOT("Make the espresso straight into the cup.", "להכין את האספרסו ישר לכוס."),
       { en: "Steam a small amount of milk with plenty of foam.", he: "להקציף מעט חלב עם הרבה קצף." },
       { en: "Spoon 1–2 spoons of foam onto the middle of the shot and serve.", he: "להניח 1–2 כפות קצף במרכז האספרסו ולהגיש." }
     ],
@@ -455,8 +454,7 @@ const DRINKS = [
     milk: { en: "Like hafuch, up to the top", he: "כמו בהפוך, עד למעלה" },
     steps: [
       G("Coffee", "קפה"),
-      ...SHOT,
-      ONE_SHOT,
+      MAKE_SHOT("Make the espresso straight into the cup.", "להכין את האספרסו ישר לכוס."),
       ...HAFUCH_MILK
     ]
   },
@@ -471,9 +469,7 @@ const DRINKS = [
     steps: [
       ICE,
       { en: "Pour cold milk up to halfway between the second and third line.", he: "למזוג חלב קר עד באמצע בין הקו השני לשלישי." },
-      ...SHOT_PREP,
-      { en: "Pull the shot into a small pitcher.", he: "למצות את האספרסו לכד קטן." },
-      SHOT_STOP,
+      MAKE_SHOT("Make the espresso into a small pitcher.", "להכין את האספרסו לכד קטן."),
       { en: "Pour the shot slowly over the milk. Milk and shot together reach the third line.", he: "למזוג את האספרסו לאט מעל החלב. החלב והאספרסו יחד מגיעים עד הקו השלישי." },
       FOAM
     ],
@@ -1305,7 +1301,7 @@ function renderDrinks() {
     body = `<div class="focus" aria-live="polite">
       <div class="focus-count">${t(UI.step)} ${i + 1} ${t(UI.of)} ${steps.length}</div>
       <p class="focus-text">${txt(steps[i])}</p>
-      ${steps[i].pad ? pad(steps[i].pad) : ""}
+      ${stepExtras(steps[i])}
       <div class="dots">${steps.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("")}</div>
       <div class="focus-nav">
         <button class="btn ghost" data-step="-1" ${i === 0 ? "disabled" : ""}>${t(UI.back)}</button>
@@ -1315,7 +1311,7 @@ function renderDrinks() {
   } else {
     body = `<ol class="steps">${d.steps.map(s => s.group
       ? `<li class="group"><h3>${t(s)}</h3></li>`
-      : `<li><p>${txt(s)}</p>${s.pad ? pad(s.pad) : ""}</li>`).join("")}</ol>
+      : `<li><p>${txt(s)}</p>${stepExtras(s)}</li>`).join("")}</ol>
       ${d.tip ? `<div class="tip"><strong>${t(UI.tip)}:</strong> ${t(d.tip)}</div>` : ""}`;
   }
 
@@ -1358,6 +1354,9 @@ const keycap = (k) => (k.icons || (k.icon ? [k.icon] : [])).map(i => `<span clas
 const panelHtml = (panel) => `<div class="panel">${panel.map(g => `<div class="pgroup"><h4>${t(g.group)}</h4><dl>${g.keys.map(k =>
   `<dt class="${k.warn ? "warn" : ""}"><span class="keys">${keycap(k)}</span></dt><dd class="${k.warn ? "warn" : ""}">${t(k)}</dd>`).join("")}</dl></div>`).join("")}</div>`;
 
+// Under a drink step: the keypad drawing (pad) or the espresso steps behind a "see more" (shot).
+const stepExtras = (s) => (s.pad ? pad(s.pad) : "") + (s.shot ? `<details class="more"><summary>${t(UI.seeShot)}</summary>
+  <ol class="steps">${SHOT.map(x => `<li><p>${txt(x)}</p>${stepExtras(x)}</li>`).join("")}</ol></details>` : "");
 // A drawing of one group's keypad: display on top, then one cup, two cups, spiral (left to right, as on the machine).
 const pad = (st) => `<div class="pad" dir="ltr" aria-hidden="true"><div class="lcd ${st.pulse ? "pulse" : ""}">${st.display}</div>
   <div class="row">${["cup1", "cup2", "spiral"].map(k => `<span class="k ${st.on.includes(k) ? "on" : ""}">${I[k]}</span>`).join("")}</div></div>`;
