@@ -459,16 +459,16 @@ const DRINKS = [
     ]
   },
   {
-    id: "icedlatte",
-    name: { en: "Iced latte", he: "אייס לאטה" },
+    id: "coldcoffee",
+    name: { en: "Cold coffee", he: "קפה קר" },
     about: { en: "Espresso over cold milk and ice.", he: "אספרסו מעל חלב קר וקרח." },
-    cup: { en: "400 ml cold cup", he: "כוס קרה 400 מ\"ל" },
+    cup: { en: "Cold cup", he: "כוס קרה" },
     coffee: { en: "Double shot", he: "כפול" },
-    milk: { en: "Cold, 200 ml", he: "קר, 200 מ\"ל" },
-    lines: [{ at: 3, en: "Milk + shot", he: "חלב + אספרסו" }],
+    milk: { en: "Cold, see the lines on the cup", he: "קר, לפי הקווים על הכוס" },
+    lines: [{ at: 2.5, en: "Milk", he: "חלב" }, { at: 3, en: "Milk + shot", he: "חלב + אספרסו" }],
     steps: [
       ICE,
-      { en: "Pour cold milk to about two-thirds.", he: "למזוג חלב קר עד כשני שלישים." },
+      { en: "Pour cold milk up to halfway between the second and third line.", he: "למזוג חלב קר עד באמצע בין הקו השני לשלישי." },
       ...SHOT_PREP,
       { en: "Pull the shot into a small pitcher.", he: "למצות את האספרסו לכד קטן." },
       SHOT_STOP,
