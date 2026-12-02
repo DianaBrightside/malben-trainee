@@ -466,6 +466,26 @@ const DRINKS = [
     ],
     tip: { en: "Stir before topping up, or the chocolate stays at the bottom.", he: "לערבב לפני שממלאים, אחרת השוקולד נשאר בתחתית." }
   },
+  {
+    id: "matchalatte",
+    name: { en: "Matcha latte", he: "מאצ'ה לאטה" },
+    about: { en: "Hot matcha with milk. The cold one is iced matcha.", he: "מאצ'ה חמה עם חלב. הקרה היא מאצ'ה קרה." },
+    cup: SIZES,
+    milk: { en: "Fill in", he: "להשלים", todo: true },
+    steps: [
+      { en: "The recipe: fill in.", he: "המתכון: להשלים.", todo: true }
+    ]
+  },
+  {
+    id: "chai",
+    name: { en: "Chai masala", he: "צ'אי מסאלה" },
+    about: { en: "Hot chai masala. There's a cold chai too.", he: "צ'אי מסאלה חם. יש גם צ'אי קר." },
+    cup: SIZES,
+    milk: { en: "Fill in", he: "להשלים", todo: true },
+    steps: [
+      { en: "The recipe: fill in.", he: "המתכון: להשלים.", todo: true }
+    ]
+  },
   // Cold drinks. `lines` marks fill lines on the cold cup photo (GLASS), numbered 1–4 from the bottom; 1.5 = halfway between 1 and 2.
   {
     id: "icedmatcha",
@@ -514,6 +534,16 @@ const DRINKS = [
       { en: "Pour in a little of the milk and stir until the chocolate is mixed in.", he: "מוזגים מעט מהחלב ומערבבים עד שהשוקו מתערבב." },
       ...COLD_MILK,
       FOAM
+    ]
+  },
+  {
+    id: "coldchai",
+    name: { en: "Cold chai", he: "צ'אי קר" },
+    about: { en: "Cold chai masala.", he: "צ'אי מסאלה קר." },
+    cup: { en: "Cold cup", he: "כוס קרה" },
+    milk: { en: "Fill in", he: "להשלים", todo: true },
+    steps: [
+      { en: "The recipe: fill in.", he: "המתכון: להשלים.", todo: true }
     ]
   }
 ];
