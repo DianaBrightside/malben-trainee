@@ -357,8 +357,10 @@ const SHOT_PREP = [
 const SHOT = [...SHOT_PREP, SHOT_STOP];
 // We only have double portafilters, so one shot (a regular / short espresso) is one side of a double.
 const ONE_SHOT = { en: "<b>One shot (regular, short espresso):</b> we only have double portafilters. Put two separate pitchers under the two spouts and use the espresso from one side.", he: "<b>שוט אחד (רגיל, אספרסו קצר):</b> יש לנו רק ידיות כפולות. שמים שני פיצ'רים נפרדים מתחת לשני הפיות ולוקחים את האספרסו מצד אחד." };
-// Espresso, macchiato and cortado: one shot unless the customer says "double".
+// Espresso, macchiato and cortado: one shot unless the customer says "double", which goes in the small hafuch cup.
 const REGULAR = { en: "One shot. Double (כפול) only if the customer says so", he: "שוט אחד. כפול רק אם הלקוח מבקש" };
+// `menu` is the shorter text shown under the drink's name in the Drinks menu.
+const SMALL_CUP = { en: "Espresso cup. Double: the small hafuch cup", he: "כוס אספרסו. כפול: כוס הפוך קטנה", menu: { en: "Espresso cup", he: "כוס אספרסו" } };
 const STEAM = (foam) => [
   { en: "Fill the pitcher with cold milk up to the bottom of the spout.", he: "למלא את הכד בחלב קר עד תחתית הפייה." },
   { en: "Purge the steam wand for a second, then put the tip just under the milk surface.", he: "לשחרר אדים מהמקציף לשנייה, ואז להכניס את הקצה ממש מתחת לפני החלב." },
@@ -370,6 +372,13 @@ const STEAM = (foam) => [
 const G = (en, he) => ({ group: true, en, he });
 // Hot drinks come in a small and a big cup.
 const SIZES = { en: "Sizes: small and big", he: "גדלים: קטן וגדול" };
+// Hafuch's milk, also used by cortado: foam as the customer wants, poured to the top.
+const HAFUCH_MILK = [
+  G("Milk", "חלב"),
+  ...STEAM({ en: "Let air in (a soft “tsss” sound). The more air, the more foam: about 5 seconds for a lot of foam, 2–3 seconds for a little, 1–2 seconds for very thin foam.", he: "להכניס אוויר (צליל \"טססס\" רך). ככל שיותר אוויר, יותר קצף: כ-5 שניות להרבה קצף, 2–3 שניות למעט, שנייה-שתיים לקצף דק מאוד." }),
+  G("Pour", "מזיגה"),
+  { en: "Pour into the middle of the cup, fill to the top and finish with the foam.", he: "למזוג למרכז הכוס, למלא עד למעלה ולסיים עם הקצף." }
+];
 // Cold milk drinks: after the syrup or chocolate, ice to the top and milk to the third line; most finish with foam.
 const ICE = { en: "Fill the cup with ice all the way to the top.", he: "ממלאים את הכוס בקרח עד למעלה." };
 const COLD_MILK = [ICE, { en: "Pour the milk up to the third line.", he: "מוזגים את החלב עד הקו השלישי." }];
@@ -380,7 +389,7 @@ const DRINKS = [
     id: "espresso",
     name: { en: "Espresso", he: "אספרסו" },
     about: { en: "The base of almost every drink. Get this right first.", he: "הבסיס של כמעט כל משקה. מתחילים מכאן." },
-    cup: { en: "Espresso cup", he: "כוס אספרסו" },
+    cup: SMALL_CUP,
     coffee: REGULAR,
     milk: { en: "None", he: "בלי" },
     time: { en: "20–30 s (best 25–27)", he: "20–30 שנ' (הכי טוב 25–27)" },
@@ -416,10 +425,7 @@ const DRINKS = [
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
       SHOT_STOP,
       ONE_SHOT,
-      G("Milk", "חלב"),
-      ...STEAM({ en: "Let air in (a soft “tsss” sound). The more air, the more foam: about 5 seconds for a lot of foam, 2–3 seconds for a little, 1–2 seconds for very thin foam.", he: "להכניס אוויר (צליל \"טססס\" רך). ככל שיותר אוויר, יותר קצף: כ-5 שניות להרבה קצף, 2–3 שניות למעט, שנייה-שתיים לקצף דק מאוד." }),
-      G("Pour", "מזיגה"),
-      { en: "Pour into the middle of the cup, fill to the top and finish with the foam.", he: "למזוג למרכז הכוס, למלא עד למעלה ולסיים עם הקצף." }
+      ...HAFUCH_MILK
     ],
     tip: { en: "Steam the milk while the shot is running so both are ready together.", he: "להקציף את החלב בזמן שהאספרסו יורד, כדי ששניהם יהיו מוכנים יחד." }
   },
@@ -427,7 +433,7 @@ const DRINKS = [
     id: "macchiato",
     name: { en: "Macchiato", he: "מקיאטו" },
     about: { en: "Espresso marked with a spoon of milk foam.", he: "אספרסו עם כף קצף חלב מעל." },
-    cup: { en: "Espresso cup", he: "כוס אספרסו" },
+    cup: SMALL_CUP,
     coffee: REGULAR,
     milk: { en: "1–2 spoons of foam", he: "1–2 כפות קצף" },
     steps: [
@@ -437,6 +443,20 @@ const DRINKS = [
       { en: "Spoon 1–2 spoons of foam onto the middle of the shot and serve.", he: "להניח 1–2 כפות קצף במרכז האספרסו ולהגיש." }
     ],
     tip: { en: "Never re-steam milk that has already been steamed.", he: "לא מקציפים שוב חלב שכבר הוקצף." }
+  },
+  {
+    id: "cortado",
+    name: { en: "Cortado", he: "קורטדו" },
+    about: { en: "One shot with steamed milk, made like hafuch, in an espresso cup.", he: "שוט אחד עם חלב מוקצף, כמו בהפוך, בכוס אספרסו." },
+    cup: SMALL_CUP,
+    coffee: REGULAR,
+    milk: { en: "Like hafuch, up to the top", he: "כמו בהפוך, עד למעלה" },
+    steps: [
+      G("Coffee", "קפה"),
+      ...SHOT,
+      ONE_SHOT,
+      ...HAFUCH_MILK
+    ]
   },
   {
     id: "icedlatte",
@@ -1259,7 +1279,7 @@ function renderDrinks() {
   const d = DRINKS.find(x => x.id === S.drink) || DRINKS[0];
   const steps = d.steps.filter(s => !s.group);
   const list = DRINKS.map(x =>
-    `<button class="item" data-drink="${x.id}" aria-current="${!isMachine && x.id === d.id}"><span>${t(x.name)}</span><span>${t(x.cup)}</span></button>`).join("");
+    `<button class="item" data-drink="${x.id}" aria-current="${!isMachine && x.id === d.id}"><span>${t(x.name)}</span><span>${t(x.cup.menu || x.cup)}</span></button>`).join("");
   const machineBtn = `<button class="item machine" data-drink="machine" aria-current="${isMachine}"><span>${t(MACHINE.name)}</span><span></span></button>`;
   if (isMachine) {
     app.innerHTML = `<div class="drinks">
