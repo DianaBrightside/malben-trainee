@@ -188,6 +188,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; background: var(-
 .bake td { padding: 8px 0; padding-inline-end: 12px; border-bottom: 1px solid var(--line); }
 .bake td.num { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
 .specs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.specs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sub-h + .specs { margin-top: 0; }
 .builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
 .build { background: var(--bg); border-radius: var(--r); padding: 14px 16px; }
@@ -483,7 +484,6 @@ const DRINKS = [
     name: { en: "Hot chocolate", he: "שוקו חם" },
     about: { en: "Steamed milk with chocolate.", he: "חלב מוקצף עם שוקולד." },
     cup: SIZES,
-    coffee: { en: "None", he: "בלי" },
     milk: { en: "Thin foam", he: "קצף דק" },
     steps: [
       { en: "Pour the chocolate into the cup: about 1 cm for a small cup, about 2 cm for a big one.", he: "למזוג את השוקולד לכוס: כ-1 ס\"מ בכוס קטנה, כ-2 ס\"מ בכוס גדולה." },
@@ -498,7 +498,6 @@ const DRINKS = [
     name: { en: "Iced matcha", he: "מאצ'ה קרה" },
     about: { en: "Cold matcha. Can be made with strawberry, vanilla or caramel.", he: "מאצ'ה קרה. אפשר להוסיף תות, וניל או קרמל." },
     cup: { en: "Cold cup", he: "כוס קרה" },
-    coffee: { en: "None", he: "בלי" },
     milk: CHOICE_MILK,
     lines: [
       { at: 1, en: "Strawberry", he: "תות" },
@@ -521,7 +520,6 @@ const DRINKS = [
     name: { en: "Iced tea", he: "תה קר" },
     about: { en: "Three kinds: green tea, passionfruit and hibiscus.", he: "שלושה סוגים: תה ירוק, פסיפלורה והיביסקוס." },
     cup: { en: "Cold cup", he: "כוס קרה" },
-    coffee: { en: "None", he: "בלי" },
     milk: { en: "None", he: "בלי" },
     lines: [{ at: 2, en: "Iced tea syrup, about 60 ml", he: "סירופ תה קר, כ-60 מ\"ל" }],
     steps: [
@@ -536,7 +534,6 @@ const DRINKS = [
     name: { en: "Iced chocolate", he: "שוקו קר" },
     about: { en: "Cold chocolate milk.", he: "שוקו קר." },
     cup: { en: "Cold cup", he: "כוס קרה" },
-    coffee: { en: "None", he: "בלי" },
     milk: CHOICE_MILK,
     lines: [{ at: 2, en: "Chocolate", he: "שוקו" }, { at: 3, en: "Milk", he: "חלב" }],
     steps: [
@@ -1296,7 +1293,7 @@ function renderDrinks() {
     </div>`;
     return;
   }
-  // Only espresso has a time (the shot time); the other drinks show three boxes.
+  // Only espresso has a time (the shot time), and drinks without coffee leave the coffee box out.
   const keys = ["cup", "coffee", "milk", "time"].filter(k => d[k]);
   const specs = keys.map(k =>
     `<div class="spec"><dt>${t(UI[k])}</dt><dd>${txt(d[k])}</dd></div>`).join("");
@@ -1330,7 +1327,7 @@ function renderDrinks() {
         <button class="btn ghost" data-mode>${S.stepMode ? t(UI.allSteps) : t(UI.stepMode)}</button>
       </div>
       <p class="lede">${t(d.about)}</p>
-      <dl class="specs${keys.length === 3 ? " three" : ""}">${specs}</dl>
+      <dl class="specs${{ 2: " two", 3: " three" }[keys.length] || ""}">${specs}</dl>
       ${d.lines ? glassHtml(d.lines) : ""}
       ${body}
     </article>
