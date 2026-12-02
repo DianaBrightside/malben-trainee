@@ -342,13 +342,14 @@ const UI = {
                 he: "המתכונים זהים בכל הסניפים. כאן מופיע מה ששונה בין סניף לסניף." }
 };
 
-// Steps shared by many drinks
+// Steps shared by many drinks. Drinks that pull the shot somewhere special use SHOT.slice(0, 4), their own step, then SHOT_STOP.
+const SHOT_STOP = { en: "Stop at about 36 g of liquid. A good shot takes 20–30 seconds; 25–27 seconds is best.", he: "לעצור בכ-36 גרם משקה. זמן תקין לאספרסו: 20–30 שניות, הזמן הכי טוב: 25–27 שניות." };
 const SHOT = [
   { en: "Take out the portafilter, flush the group head for 2 seconds and wipe the basket dry.", he: "להוציא את הידית, לשטוף את ראש המכונה 2 שניות ולנגב את הסלסלה." },
   { en: "Grind 18 g of coffee into the basket.", he: "לטחון 18 גרם קפה לתוך הסלסלה." },
   { en: "Level the grounds and tamp straight and firm.", he: "ליישר את הקפה ולדחוס ישר וחזק." },
   { en: "Lock the portafilter in and start the shot right away.", he: "להכניס את הידית ולהתחיל את המיצוי מיד." },
-  { en: "Stop at about 36 g of liquid, after 25–30 seconds.", he: "לעצור בכ-36 גרם משקה, אחרי 25–30 שניות." }
+  SHOT_STOP
 ];
 const STEAM = (foam) => [
   { en: "Fill the pitcher with cold milk up to the bottom of the spout.", he: "למלא את הכד בחלב קר עד תחתית הפייה." },
@@ -372,7 +373,7 @@ const DRINKS = [
     cup: { en: "Espresso cup", he: "כוס אספרסו" },
     coffee: { en: "18 g → 36 g", he: "18 ג' ← 36 ג'" },
     milk: { en: "None", he: "בלי" },
-    time: { en: "25–30 s", he: "25–30 שנ'" },
+    time: { en: "20–30 s (best 25–27)", he: "20–30 שנ' (הכי טוב 25–27)" },
     steps: [...SHOT, { en: "Serve right away with a glass of water.", he: "להגיש מיד עם כוס מים." }],
     tip: { en: "Running fast and sour: grind finer. Running slow and bitter: grind coarser. Change one step at a time.", he: "יוצא מהר וחמוץ: לטחון דק יותר. יוצא לאט ומר: לטחון גס יותר. לשנות בכל פעם שלב אחד." }
   },
@@ -388,6 +389,7 @@ const DRINKS = [
       { en: "Fill the cup two-thirds with hot water from the machine.", he: "למלא שני שלישים מהכוס במים חמים מהמכונה." },
       ...SHOT.slice(0, 4),
       { en: "Let the shot run straight onto the water. This keeps the crema on top.", he: "לתת לאספרסו לרדת ישר על המים. כך הקרמה נשארת למעלה." },
+      SHOT_STOP,
       { en: "Serve. Offer milk on the side.", he: "להגיש. להציע חלב בצד." }
     ],
     tip: { en: "Water first, coffee second. The other way round breaks the crema.", he: "קודם מים, אחר כך קפה. בסדר ההפוך הקרמה נהרסת." }
@@ -404,6 +406,7 @@ const DRINKS = [
       G("Coffee", "קפה"),
       ...SHOT.slice(0, 4),
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
+      SHOT_STOP,
       G("Milk", "חלב"),
       ...STEAM({ en: "Let air in (a soft “tsss” sound) until the pitcher feels warm, about 5 seconds. Aim for about 1.5 cm of foam.", he: "להכניס אוויר (צליל \"טססס\" רך) עד שהכד מרגיש פושר, כ-5 שניות. המטרה כ-1.5 ס\"מ קצף." }),
       G("Pour", "מזיגה"),
@@ -423,6 +426,7 @@ const DRINKS = [
       G("Coffee", "קפה"),
       ...SHOT.slice(0, 4),
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
+      SHOT_STOP,
       G("Milk", "חלב"),
       ...STEAM({ en: "Let air in only briefly, about 2–3 seconds. Aim for about 1 cm of foam.", he: "להכניס אוויר לזמן קצר בלבד, כ-2–3 שניות. המטרה כ-1 ס\"מ קצף." }),
       G("Pour", "מזיגה"),
@@ -442,6 +446,7 @@ const DRINKS = [
       G("Coffee", "קפה"),
       ...SHOT.slice(0, 4),
       { en: "Pull the shot straight into the cup.", he: "למצות את האספרסו ישר לכוס." },
+      SHOT_STOP,
       G("Milk", "חלב"),
       ...STEAM({ en: "Let air in for only 1–2 seconds. Aim for about 0.5 cm of foam.", he: "להכניס אוויר לשנייה-שתיים בלבד. המטרה כ-0.5 ס\"מ קצף." }),
       G("Pour", "מזיגה"),
@@ -478,6 +483,7 @@ const DRINKS = [
       { en: "Pour cold milk to about two-thirds.", he: "למזוג חלב קר עד כשני שלישים." },
       ...SHOT.slice(0, 4),
       { en: "Pull the shot into a small pitcher.", he: "למצות את האספרסו לכד קטן." },
+      SHOT_STOP,
       { en: "Pour the shot slowly over the milk. Milk and shot together reach the third line.", he: "למזוג את האספרסו לאט מעל החלב. החלב והאספרסו יחד מגיעים עד הקו השלישי." },
       FOAM
     ],
