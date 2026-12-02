@@ -579,10 +579,14 @@ const DRINKS = [
     name: { en: "Cold chai", he: "צ'אי קר" },
     about: { en: "Cold chai masala.", he: "צ'אי מסאלה קר." },
     cup: { en: "Cold cup", he: "כוס קרה" },
-    milk: { en: "Fill in", he: "להשלים", todo: true },
+    milk: CHOICE_MILK,
     photos: [{ img: "coldchai" }],
     steps: [
-      { en: "The recipe: fill in.", he: "המתכון: להשלים.", todo: true }
+      { en: "Pour the chai syrup into the cup: about 60–70 ml.", he: "מוזגים את סירופ הצ'אי לכוס: כ-60–70 מ\"ל." },
+      { en: "Pour the milk the customer chose.", he: "מוזגים את החלב שהלקוח בחר." },
+      ICE,
+      FOAM,
+      { en: "Sprinkle cinnamon on top and lay a cinnamon stick across, like in the photo.", he: "מפזרים קינמון למעלה ומניחים מקל קינמון, כמו בתמונה." }
     ]
   }
 ];
