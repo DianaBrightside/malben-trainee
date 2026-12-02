@@ -337,6 +337,10 @@ const STEAM = (foam) => [
   { en: "Tap the pitcher on the counter and swirl until the milk is glossy.", he: "לדפוק את הכד קלות על השיש ולסובב עד שהחלב מבריק." }
 ];
 const G = (en, he) => ({ group: true, en, he });
+// Cold milk drinks: after the syrup or chocolate, ice to the top and milk to the third line; most finish with foam.
+const ICE = { en: "Fill the cup with ice all the way to the top.", he: "ממלאים את הכוס בקרח עד למעלה." };
+const COLD_MILK = [ICE, { en: "Pour the milk up to the third line.", he: "מוזגים את החלב עד הקו השלישי." }];
+const FOAM = { en: "On top: steamed milk foam, from the milk the customer chose.", he: "למעלה: קצף חלב מוקצף, מהחלב שהלקוח בחר." };
 
 const DRINKS = [
   {
@@ -446,12 +450,14 @@ const DRINKS = [
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "Cold, 200 ml", he: "קר, 200 מ\"ל" },
     time: { en: "1 min", he: "דקה" },
+    lines: [{ at: 3, en: "Milk + shot", he: "חלב + אספרסו" }],
     steps: [
-      { en: "Fill the cup with ice to the top.", he: "למלא את הכוס בקרח עד למעלה." },
+      ICE,
       { en: "Pour cold milk to about two-thirds.", he: "למזוג חלב קר עד כשני שלישים." },
       ...SHOT.slice(0, 4),
       { en: "Pull the shot into a small pitcher.", he: "למצות את האספרסו לכד קטן." },
-      { en: "Pour the shot slowly over the milk, add a lid and a straw.", he: "למזוג את האספרסו לאט מעל החלב, לסגור במכסה ולהוסיף קש." }
+      { en: "Pour the shot slowly over the milk. Milk and shot together reach the third line.", he: "למזוג את האספרסו לאט מעל החלב. החלב והאספרסו יחד מגיעים עד הקו השלישי." },
+      FOAM
     ],
     tip: { en: "Pouring the shot last gives the layered look customers like.", he: "מזיגת האספרסו בסוף יוצרת את השכבות שהלקוחות אוהבים." }
   },
@@ -481,14 +487,18 @@ const DRINKS = [
     time: { en: "Fill in", he: "להשלים", todo: true },
     lines: [
       { at: 1, en: "Strawberry", he: "תות" },
-      { at: 1.5, en: "Vanilla / caramel, 25 ml", he: "וניל / קרמל, 25 מ\"ל" }
+      { at: 1.5, en: "Vanilla / caramel, 25 ml", he: "וניל / קרמל, 25 מ\"ל" },
+      { at: 3, en: "Milk", he: "חלב" }
     ],
     steps: [
       G("Syrup", "סירופ"),
       { en: "<b>Strawberry:</b> pour up to the lowest line on the cup.", he: "<b>תות:</b> מוזגים עד הקו הכי תחתון בכוס." },
       { en: "<b>Vanilla or caramel:</b> 25 ml. Measure it in the jigger (the cocktail measuring cup) and pour it into the cup. It comes to about between the first and second line from the bottom.", he: "<b>וניל או קרמל:</b> 25 מ\"ל. מודדים בג'יגר (כוס המדידה לקוקטיילים) ומוזגים לכוס. זה מגיע בערך בין הקו הראשון לשני מלמטה." },
+      G("Ice and milk", "קרח וחלב"),
+      ...COLD_MILK,
       G("Matcha", "מאצ'ה"),
-      { en: "The rest of the recipe: fill in.", he: "שאר המתכון: להשלים.", todo: true }
+      { en: "How to whip the matcha: fill in.", he: "איך מקציפים את המאצ'ה: להשלים.", todo: true },
+      { en: "Pour the whipped matcha on top. No milk foam: matcha whipped right is already pretty and fluffy.", he: "מוזגים מעל את המאצ'ה המוקצפת. בלי קצף חלב: מאצ'ה שהוקצפה נכון כבר יפה ואוורירית." }
     ]
   },
   {
@@ -499,10 +509,12 @@ const DRINKS = [
     coffee: { en: "None", he: "בלי" },
     milk: { en: "None", he: "בלי" },
     time: { en: "Fill in", he: "להשלים", todo: true },
-    lines: [{ at: 2, en: "Iced tea, about 60 ml", he: "תה קר, כ-60 מ\"ל" }],
+    lines: [{ at: 2, en: "Iced tea syrup, about 60 ml", he: "סירופ תה קר, כ-60 מ\"ל" }],
     steps: [
-      { en: "Pour the iced tea (every kind: green tea, passionfruit and hibiscus) up to the second line from the bottom. That's about 60 ml.", he: "מוזגים את התה הקר (כל הסוגים: תה ירוק, פסיפלורה והיביסקוס) עד הקו השני מלמטה. זה בערך 60 מ\"ל." },
-      { en: "The rest of the recipe: fill in.", he: "שאר המתכון: להשלים.", todo: true }
+      { en: "Pour the iced tea syrup (every kind: green tea, passionfruit and hibiscus) up to the second line from the bottom. That's about 60 ml.", he: "מוזגים את סירופ התה הקר (כל הסוגים: תה ירוק, פסיפלורה והיביסקוס) עד הקו השני מלמטה. זה בערך 60 מ\"ל." },
+      { en: "Add water or soda up to a third of the cup.", he: "מוסיפים מים או סודה עד שליש הכוס." },
+      ICE,
+      { en: "Garnish on top: mint, lemon and a cinnamon stick.", he: "מקשטים למעלה: נענע, לימון ומקל קינמון." }
     ]
   },
   {
@@ -513,10 +525,11 @@ const DRINKS = [
     coffee: { en: "None", he: "בלי" },
     milk: { en: "Fill in", he: "להשלים", todo: true },
     time: { en: "Fill in", he: "להשלים", todo: true },
-    lines: [{ at: 2, en: "Chocolate", he: "שוקו" }],
+    lines: [{ at: 2, en: "Chocolate", he: "שוקו" }, { at: 3, en: "Milk", he: "חלב" }],
     steps: [
       { en: "Pour the chocolate up to the second line from the bottom.", he: "מוזגים את השוקו עד הקו השני מלמטה." },
-      { en: "The rest of the recipe: fill in.", he: "שאר המתכון: להשלים.", todo: true }
+      ...COLD_MILK,
+      FOAM
     ]
   }
 ];
