@@ -1,4 +1,4 @@
-const CACHE = "malben-b2a004f1d835";
+const CACHE = "malben-62e507e1247b";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

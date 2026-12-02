@@ -165,7 +165,8 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; background: var(-
 .bake th { text-align: start; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 6px 12px 6px 0; padding-inline: 0 12px; border-bottom: 1px solid var(--line); }
 .bake td { padding: 8px 0; padding-inline-end: 12px; border-bottom: 1px solid var(--line); }
 .bake td.num { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
-.specs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.specs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sub-h + .specs { margin-top: 0; }
 .builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
 .build { background: var(--bg); border-radius: var(--r); padding: 14px 16px; }
 .build h4 { margin: 0 0 8px; font-size: 16px; color: var(--brand); }
@@ -362,7 +363,6 @@ const DRINKS = [
     cup: { en: "240 ml", he: "240 מ\"ל" },
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "On the side if asked", he: "בצד, לפי בקשה" },
-    time: { en: "1 min", he: "דקה" },
     steps: [
       { en: "Fill the cup two-thirds with hot water from the machine.", he: "למלא שני שלישים מהכוס במים חמים מהמכונה." },
       ...SHOT.slice(0, 4),
@@ -379,7 +379,6 @@ const DRINKS = [
     cup: { en: "180 ml", he: "180 מ\"ל" },
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "60–65°C, thick foam", he: "60–65°C, קצף עבה" },
-    time: { en: "2 min", he: "2 דק'" },
     steps: [
       G("Coffee", "קפה"),
       ...SHOT.slice(0, 4),
@@ -399,7 +398,6 @@ const DRINKS = [
     cup: { en: "300 ml", he: "300 מ\"ל" },
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "60–65°C, thin foam", he: "60–65°C, קצף דק" },
-    time: { en: "2 min", he: "2 דק'" },
     steps: [
       G("Coffee", "קפה"),
       ...SHOT.slice(0, 4),
@@ -419,7 +417,6 @@ const DRINKS = [
     cup: { en: "180 ml", he: "180 מ\"ל" },
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "60°C, very thin foam", he: "60°C, קצף דק מאוד" },
-    time: { en: "2 min", he: "2 דק'" },
     steps: [
       G("Coffee", "קפה"),
       ...SHOT.slice(0, 4),
@@ -439,7 +436,6 @@ const DRINKS = [
     cup: { en: "Espresso cup", he: "כוס אספרסו" },
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "1–2 spoons of foam", he: "1–2 כפות קצף" },
-    time: { en: "1 min", he: "דקה" },
     steps: [
       ...SHOT,
       { en: "Steam a small amount of milk with plenty of foam.", he: "להקציף מעט חלב עם הרבה קצף." },
@@ -454,7 +450,6 @@ const DRINKS = [
     cup: { en: "400 ml cold cup", he: "כוס קרה 400 מ\"ל" },
     coffee: { en: "Double shot", he: "כפול" },
     milk: { en: "Cold, 200 ml", he: "קר, 200 מ\"ל" },
-    time: { en: "1 min", he: "דקה" },
     lines: [{ at: 3, en: "Milk + shot", he: "חלב + אספרסו" }],
     steps: [
       ICE,
@@ -474,7 +469,6 @@ const DRINKS = [
     cup: { en: "300 ml", he: "300 מ\"ל" },
     coffee: { en: "None", he: "בלי" },
     milk: { en: "65°C, thin foam", he: "65°C, קצף דק" },
-    time: { en: "2 min", he: "2 דק'" },
     steps: [
       { en: "Add the chocolate to the cup. Amount: fill in Malben's recipe.", he: "לשים את השוקולד בכוס. כמות: להשלים לפי המתכון של מלבן.", todo: true },
       ...STEAM({ en: "Let air in for 2–3 seconds for a thin foam.", he: "להכניס אוויר 2–3 שניות לקצף דק." }),
@@ -490,7 +484,6 @@ const DRINKS = [
     cup: { en: "Cold cup", he: "כוס קרה" },
     coffee: { en: "None", he: "בלי" },
     milk: { en: "Fill in", he: "להשלים", todo: true },
-    time: { en: "Fill in", he: "להשלים", todo: true },
     lines: [
       { at: 1, en: "Strawberry", he: "תות" },
       { at: 1.5, en: "Vanilla / caramel, 25 ml", he: "וניל / קרמל, 25 מ\"ל" },
@@ -514,7 +507,6 @@ const DRINKS = [
     cup: { en: "Cold cup", he: "כוס קרה" },
     coffee: { en: "None", he: "בלי" },
     milk: { en: "None", he: "בלי" },
-    time: { en: "Fill in", he: "להשלים", todo: true },
     lines: [{ at: 2, en: "Iced tea syrup, about 60 ml", he: "סירופ תה קר, כ-60 מ\"ל" }],
     steps: [
       { en: "Pour the iced tea syrup (every kind: green tea, passionfruit and hibiscus) up to the second line from the bottom. That's about 60 ml.", he: "מוזגים את סירופ התה הקר (כל הסוגים: תה ירוק, פסיפלורה והיביסקוס) עד הקו השני מלמטה. זה בערך 60 מ\"ל." },
@@ -530,7 +522,6 @@ const DRINKS = [
     cup: { en: "Cold cup", he: "כוס קרה" },
     coffee: { en: "None", he: "בלי" },
     milk: { en: "Fill in", he: "להשלים", todo: true },
-    time: { en: "Fill in", he: "להשלים", todo: true },
     lines: [{ at: 2, en: "Chocolate", he: "שוקו" }, { at: 3, en: "Milk", he: "חלב" }],
     steps: [
       { en: "Pour the chocolate up to the second line from the bottom.", he: "מוזגים את השוקו עד הקו השני מלמטה." },
@@ -1289,7 +1280,9 @@ function renderDrinks() {
     </div>`;
     return;
   }
-  const specs = ["cup", "coffee", "milk", "time"].map(k =>
+  // Only espresso has a time (the shot time); the other drinks show three boxes.
+  const keys = ["cup", "coffee", "milk", "time"].filter(k => d[k]);
+  const specs = keys.map(k =>
     `<div class="spec"><dt>${t(UI[k])}</dt><dd>${txt(d[k])}</dd></div>`).join("");
 
   let body;
@@ -1320,7 +1313,7 @@ function renderDrinks() {
         <button class="btn ghost" data-mode>${S.stepMode ? t(UI.allSteps) : t(UI.stepMode)}</button>
       </div>
       <p class="lede">${t(d.about)}</p>
-      <dl class="specs">${specs}</dl>
+      <dl class="specs${keys.length === 3 ? " three" : ""}">${specs}</dl>
       ${d.lines ? glassHtml(d.lines) : ""}
       ${body}
     </article>
