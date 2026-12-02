@@ -53,6 +53,15 @@ python3 build_app.py > /dev/null && { [ -z "$(git status --porcelain docs)" ] &&
 - **Pasted Hebrew arrives reversed.** Text copied from the user's source document comes in with each word's letters reversed and in odd order (e.g. `הנירטיו` for `ויטרינה`, `ח"ש` for `ש"ח`). Reverse each word and reorder it before using it, keep the meaning as written, and ask the user to check any word you're unsure of.
 - **Checking rendered output: grep only for text the script produces.** The page source contains its own templates and CSS, so strings like `class="steps"` or `aria-current="true"` match even when the script fails to run. Look inside `<main id="app">` of the dumped DOM, for a string that only exists after rendering.
 
+## Workflow
+
+Project skills live in `.claude/skills/`:
+
+- `/backlog <idea>` saves something for later as a GitHub issue (what's wrong, done when, where to look). Issues are public, so nothing private in them.
+- `/pick` lists open issues; `/pick 12` does issue #12 start to finish: asks scope, approach and testing, runs the plan past me, builds, runs the checks, commits with `Refs #12`, then runs `/any-regrets`.
+- `/pros-and-cons` shows a pros/cons table and a recommendation whenever I have to choose between options.
+- `/any-regrets` before closing a session: reviews the session's changes, fixes anything sloppy, runs the checks, writes a note in `session-reports/`, closes issues that are really done, commits.
+
 ## How to work with me
 
 - Commit and push yourself, right after each change that makes sense on its own. Don't wait for me and don't pile changes up. Never force-push.
