@@ -386,7 +386,7 @@ const DRINKS = [
     name: { en: "Americano", he: "אמריקנו" },
     about: { en: "Espresso poured over hot water.", he: "אספרסו שנמזג מעל מים חמים." },
     cup: SIZES,
-    coffee: { en: "Double shot", he: "כפול" },
+    coffee: { en: "2 shots, small and big", he: "2 שוטים, בקטן ובגדול" },
     milk: { en: "On the side if asked", he: "בצד, לפי בקשה" },
     steps: [
       { en: "Fill the cup two-thirds with hot water from the machine.", he: "למלא שני שלישים מהכוס במים חמים מהמכונה." },
@@ -398,13 +398,13 @@ const DRINKS = [
   {
     id: "hafuch",
     name: { en: "Hafuch (cappuccino / latte)", he: "הפוך" },
-    about: { en: "Espresso with steamed milk. We don't have cappuccino, latte or flat white: it's all hafuch, made with as much foam and as many shots as the customer wants.", he: "אספרסו עם חלב מוקצף. אצלנו אין קפוצ'ינו, לאטה או פלאט וייט: הכל הפוך, לפי כמות הקצף והשוטים שהלקוח רוצה." },
+    about: { en: "Espresso with steamed milk. We don't have cappuccino, latte or flat white: it's all hafuch, made with as much foam as the customer wants, and strong (one more shot) if they ask.", he: "אספרסו עם חלב מוקצף. אצלנו אין קפוצ'ינו, לאטה או פלאט וייט: הכל הפוך, לפי כמות הקצף שהלקוח רוצה, וחזק (שוט נוסף) אם מבקשים." },
     cup: SIZES,
-    coffee: { en: "As many shots as the customer wants", he: "כמה שוטים שהלקוח רוצה" },
+    coffee: { en: "Small: 1 shot (strong: 2). Big: 2 shots (strong: 3)", he: "קטן: שוט 1 (חזק: 2). גדול: 2 שוטים (חזק: 3)" },
     milk: { en: "As much foam as the customer wants", he: "כמה קצף שהלקוח רוצה" },
     steps: [
       G("Coffee", "קפה"),
-      MAKE_SHOT("Make the espresso straight into the cup.", "להכין את האספרסו ישר לכוס."),
+      MAKE_SHOT("Make the espresso straight into the cup. <b>Small:</b> 1 shot, strong 2. <b>Big:</b> 2 shots, strong 3.", "להכין את האספרסו ישר לכוס. <b>קטן:</b> שוט 1, חזק 2. <b>גדול:</b> 2 שוטים, חזק 3."),
       ...HAFUCH_MILK
     ],
     tip: { en: "Steam the milk while the shot is running so both are ready together.", he: "להקציף את החלב בזמן שהאספרסו יורד, כדי ששניהם יהיו מוכנים יחד." }
