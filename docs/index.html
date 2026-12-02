@@ -491,12 +491,17 @@ const DRINKS = [
   {
     id: "matchalatte",
     name: { en: "Matcha latte", he: "מאצ'ה לאטה" },
-    about: { en: "Hot matcha with milk. The cold one is iced matcha.", he: "מאצ'ה חמה עם חלב. הקרה היא מאצ'ה קרה." },
+    about: { en: "Hot matcha made like hafuch: a whisked matcha base instead of the espresso, then steamed milk. The cold one is iced matcha.", he: "מאצ'ה חמה שמכינים כמו הפוך: בסיס מאצ'ה מוקצפת במקום האספרסו, ואז חלב מוקצף. הקרה היא מאצ'ה קרה." },
     cup: SIZES,
-    milk: { en: "Fill in", he: "להשלים", todo: true },
+    milk: { en: "Like hafuch", he: "כמו בהפוך" },
     steps: [
-      { en: "The recipe: fill in.", he: "המתכון: להשלים.", todo: true }
-    ]
+      G("Matcha", "מאצ'ה"),
+      { en: "Sift the matcha powder into the cup. <b>Small (200 ml):</b> 1 teaspoon, about 2 g. <b>Big (350 ml):</b> 1½ teaspoons, about 3 g.", he: "לנפות את אבקת המאצ'ה לכוס. <b>קטנה (200 מ\"ל):</b> כפית אחת, כ-2 ג'. <b>גדולה (350 מ\"ל):</b> כפית וחצי, כ-3 ג'." },
+      { en: "Add a little hot water that isn't boiling: about 30 ml for a small cup, 40 ml for a big one. Boiling water makes matcha bitter, so add a splash of cold water to the hot water from the machine.", he: "להוסיף מעט מים חמים לא רותחים: כ-30 מ\"ל לכוס קטנה, כ-40 מ\"ל לגדולה. מים רותחים עושים את המאצ'ה מרה, אז מוסיפים למים החמים מהמכונה מעט מים קרים." },
+      { en: "Whisk with the matcha whisk in quick zigzags from the wrist (like the letter M or W), not in circles, for 15–20 seconds. Stop when it's smooth, with no lumps and only a thin layer of tiny bubbles. For matcha art you want a smooth, glossy base, not a thick foam.", he: "להקציף במקצפת המאצ'ה בתנועות זיגזג מהירות מפרק כף היד (כמו האות M או W), לא בעיגולים, 15–20 שניות. עוצרים כשהמאצ'ה חלקה, בלי גושים ורק עם שכבה דקה של בועות קטנות. לציור על מאצ'ה צריך בסיס חלק ומבריק, לא קצף עבה." },
+      ...HAFUCH_MILK
+    ],
+    tip: { en: "For matcha art, steam the milk with a thin, silky foam (2–3 seconds of air) and pour it like hafuch.", he: "לציור על מאצ'ה, להקציף את החלב עם קצף דק וחלק (2–3 שניות אוויר) ולמזוג כמו הפוך." }
   },
   {
     id: "chai",
