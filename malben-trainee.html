@@ -359,7 +359,8 @@ const HAFUCH_MILK = [
 ];
 // Cold milk drinks: after the syrup or chocolate, ice to the top and milk to the third line; most finish with foam.
 const ICE = { en: "Fill the cup with ice all the way to the top.", he: "ממלאים את הכוס בקרח עד למעלה." };
-const COLD_MILK = [ICE, { en: "Pour the milk up to the third line.", he: "מוזגים את החלב עד הקו השלישי." }];
+const COLD_MILK = [ICE, { en: "Pour the milk the customer chose up to the third line.", he: "מוזגים את החלב שהלקוח בחר עד הקו השלישי." }];
+const CHOICE_MILK = { en: "Cold, the customer's choice", he: "קר, לפי בחירת הלקוח" };
 const FOAM = { en: "On top: steamed milk foam, from the milk the customer chose.", he: "למעלה: קצף חלב מוקצף, מהחלב שהלקוח בחר." };
 
 const DRINKS = [
@@ -476,7 +477,7 @@ const DRINKS = [
     about: { en: "Cold matcha. Can be made with strawberry, vanilla or caramel.", he: "מאצ'ה קרה. אפשר להוסיף תות, וניל או קרמל." },
     cup: { en: "Cold cup", he: "כוס קרה" },
     coffee: { en: "None", he: "בלי" },
-    milk: { en: "Fill in", he: "להשלים", todo: true },
+    milk: CHOICE_MILK,
     lines: [
       { at: 1, en: "Strawberry", he: "תות" },
       { at: 1.5, en: "Vanilla / caramel, 25 ml", he: "וניל / קרמל, 25 מ\"ל" },
@@ -514,7 +515,7 @@ const DRINKS = [
     about: { en: "Cold chocolate milk.", he: "שוקו קר." },
     cup: { en: "Cold cup", he: "כוס קרה" },
     coffee: { en: "None", he: "בלי" },
-    milk: { en: "Fill in", he: "להשלים", todo: true },
+    milk: CHOICE_MILK,
     lines: [{ at: 2, en: "Chocolate", he: "שוקו" }, { at: 3, en: "Milk", he: "חלב" }],
     steps: [
       { en: "Pour the chocolate up to the second line from the bottom.", he: "מוזגים את השוקו עד הקו השני מלמטה." },
